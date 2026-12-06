@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/hall_data.dart';
 
-const _storageKey = 'parcel_slip_v1';
+const _storageKey = 'cinder_walk_v1';
 
 final hallProvider = StateNotifierProvider<HallNotifier, HallData?>((ref) {
   return HallNotifier();
@@ -150,7 +150,7 @@ class HallNotifier extends StateNotifier<HallData?> {
     if (data == null) return;
     final decoded = jsonDecode(raw);
     if (decoded is! Map<String, dynamic>) {
-      throw const FormatException('Not a Parcel Slip desk');
+      throw const FormatException('Not a Cinder Walk notebook');
     }
     final incoming = HallData.fromJson(decoded);
     _emit(incoming.copyWith(overtureSeen: true));

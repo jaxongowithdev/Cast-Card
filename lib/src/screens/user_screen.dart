@@ -41,7 +41,7 @@ class UserScreen extends ConsumerWidget {
     };
 
     return MaterialApp(
-      title: 'Parcel Slip',
+      title: 'Cinder Walk',
       debugShowCheckedModeBanner: false,
       theme: _theme(const HallType(false)),
       darkTheme: _theme(const HallType(true)),

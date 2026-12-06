@@ -12,9 +12,9 @@ class OvertureView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final type = HallType.of(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: HallPalette.ink,
+        backgroundColor: HallPalette.ivory,
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(28, 8, 28, 24),
@@ -25,43 +25,35 @@ class OvertureView extends ConsumerWidget {
                   alignment: Alignment.centerRight,
                   child: TextButton(
                     onPressed: () => ref.read(hallProvider.notifier).finishOverture(),
-                    child: const Text(
+                    child: Text(
                       'SKIP',
-                      style: TextStyle(
-                        color: HallPalette.mist,
-                        fontSize: 13,
-                        letterSpacing: 1.6,
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: type.body(13, color: type.muted, weight: FontWeight.w700),
                     ),
                   ),
                 ),
-                const Spacer(flex: 4),
-                const HallClef(height: 88),
-                const SizedBox(height: 28),
-                Text('Parcel Slip', style: type.display(44, color: Colors.white)),
-                const SizedBox(height: 14),
+                const Spacer(flex: 3),
+                const HallClef(height: 96),
+                const SizedBox(height: 22),
+                Text('Cinder Walk', style: type.display(46)),
+                const SizedBox(height: 12),
                 Text(
-                  'A front-desk log for boxes and mailers. One bin per door. Know which slip is still waiting before the lobby closes.',
-                  style: type.body(17, color: Colors.white),
+                  'A trail notebook for the week. One path per outing. Know which loop is steep before dusk.',
+                  style: type.body(17, color: type.muted),
                 ),
-                const Spacer(flex: 5),
+                const Spacer(flex: 4),
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton(
                     style: FilledButton.styleFrom(
-                      backgroundColor: HallPalette.gold,
-                      foregroundColor: HallPalette.ink,
+                      backgroundColor: HallPalette.wine,
+                      foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
                     ),
                     onPressed: () => ref.read(hallProvider.notifier).finishOverture(),
                     child: const Text(
-                      'Open the desk',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
+                      'Start walking',
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                     ),
                   ),
                 ),

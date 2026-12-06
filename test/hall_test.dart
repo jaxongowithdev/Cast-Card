@@ -12,48 +12,48 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: UserScreen()));
     await tester.pumpAndSettle();
 
-    expect(find.text('Parcel Slip'), findsOneWidget);
-    expect(find.text('Open the desk'), findsOneWidget);
+    expect(find.text('Cinder Walk'), findsOneWidget);
+    expect(find.text('Start walking'), findsOneWidget);
     expect(find.text('SKIP'), findsOneWidget);
 
-    await tester.tap(find.text('Open the desk'));
+    await tester.tap(find.text('Start walking'));
     await tester.pumpAndSettle();
 
-    expect(find.text('today’s handoffs'), findsOneWidget);
-    expect(find.text('THE BINS'), findsOneWidget);
-    expect(find.text('No slips on the desk yet.'), findsOneWidget);
-    expect(find.text('log a slip >'), findsOneWidget);
-    expect(find.text('WAITING'), findsOneWidget);
-    expect(find.textContaining('lobby closes'), findsOneWidget);
+    expect(find.text('today’s loops'), findsOneWidget);
+    expect(find.text('THE TRAILS'), findsOneWidget);
+    expect(find.text('No loops on the map yet.'), findsOneWidget);
+    expect(find.text('log a loop >'), findsOneWidget);
+    expect(find.text('ON THE PATH'), findsOneWidget);
+    expect(find.textContaining('before dusk'), findsOneWidget);
 
-    await tester.tap(find.text('SLIPS'));
+    await tester.tap(find.text('TRAILS'));
     await tester.pumpAndSettle();
-    expect(find.text('No bins yet'), findsOneWidget);
+    expect(find.text('No trails yet'), findsOneWidget);
     expect(
-      find.text('Start a lobby bin, the front desk, or the mail room.'),
+      find.text('Start a river path, a ridge loop, or the town streets.'),
       findsOneWidget,
     );
 
-    await tester.tap(find.text('HOLD'));
+    await tester.tap(find.text('MARK'));
     await tester.pumpAndSettle();
-    expect(find.text('Nothing held'), findsOneWidget);
+    expect(find.text('Nothing marked'), findsOneWidget);
 
-    await tester.tap(find.text('LINE'));
+    await tester.tap(find.text('PACK'));
     await tester.pumpAndSettle();
-    expect(find.text('The line is clear'), findsOneWidget);
+    expect(find.text('The pack is empty'), findsOneWidget);
 
-    await tester.tap(find.text('GATE'));
+    await tester.tap(find.text('BASE'));
     await tester.pumpAndSettle();
-    expect(find.text('Day paper'), findsOneWidget);
-    expect(find.text('Night desk'), findsOneWidget);
+    expect(find.text('Day sand'), findsOneWidget);
+    expect(find.text('After dusk'), findsOneWidget);
     expect(find.text('Match the phone'), findsOneWidget);
-    expect(find.text('Export desk'), findsOneWidget);
-    expect(find.text('Restore desk'), findsOneWidget);
+    expect(find.text('Export walks'), findsOneWidget);
+    expect(find.text('Restore walks'), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.text('Version 1.0.0  ·  Offline parcel desk'),
+      find.text('Version 1.0.0  ·  Offline trail notebook'),
       120,
     );
-    expect(find.text('Version 1.0.0  ·  Offline parcel desk'), findsOneWidget);
+    expect(find.text('Version 1.0.0  ·  Offline trail notebook'), findsOneWidget);
     expect(find.text('No account. No tracking. Local only.'), findsOneWidget);
   });
 
@@ -68,21 +68,21 @@ void main() {
     await tester.tap(find.text('SKIP'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('+ new bin'));
+    await tester.tap(find.text('+ new trail'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'Glass doors');
-    await tester.tap(find.text('save this bin >'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Glass doors'), findsWidgets);
-
-    await tester.tap(find.text('log a slip >'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'Lane 4 box');
-    await tester.tap(find.text('save this slip >'));
+    await tester.enterText(find.byType(TextField).first, 'North lot');
+    await tester.tap(find.text('save this trail >'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Lane 4 box'), findsOneWidget);
-    expect(find.text('No slips on the desk yet.'), findsNothing);
+    expect(find.text('North lot'), findsWidgets);
+
+    await tester.tap(find.text('log a loop >'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'Creek mile');
+    await tester.tap(find.text('save this loop >'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Creek mile'), findsOneWidget);
+    expect(find.text('No loops on the map yet.'), findsNothing);
   });
 }

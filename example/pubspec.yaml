@@ -1,5 +1,5 @@
 name: DoseTrack_example
-description: "Parcel Slip — a private front-desk parcel log."
+description: "Cinder Walk — a private offline trail notebook."
 publish_to: 'none'
 version: 1.0.0+1
 environment:

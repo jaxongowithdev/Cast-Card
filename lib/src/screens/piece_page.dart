@@ -56,11 +56,11 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
     final title = _title.text.trim();
     final bookId = _bookId;
     if (title.isEmpty) {
-      setState(() => _error = 'Name the slip.');
+      setState(() => _error = 'Name the loop.');
       return;
     }
     if (bookId == null) {
-      setState(() => _error = 'Add a bin before logging a slip.');
+      setState(() => _error = 'Add a trail before logging a loop.');
       return;
     }
     final existing = widget.piece;
@@ -104,17 +104,17 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
                 icon: Icon(Icons.arrow_back, color: type.ink),
               ),
             ),
-            Text(editing ? 'The slip' : 'Log a slip', style: type.display(34)),
+            Text(editing ? 'The loop' : 'Log a loop', style: type.display(34)),
             const SectionLabel('TITLE'),
-            HallField(controller: _title, hint: 'Name the slip'),
-            const SectionLabel('CARRIER'),
-            HallField(controller: _composer, hint: 'Carrier or sender'),
-            const SectionLabel('LABEL'),
-            HallField(controller: _movement, hint: 'Size, desk, or code'),
-            const SectionLabel('WHICH BIN'),
+            HallField(controller: _title, hint: 'Name the loop'),
+            const SectionLabel('LANDMARK'),
+            HallField(controller: _composer, hint: 'Landmark or creek'),
+            const SectionLabel('GRADE'),
+            HallField(controller: _movement, hint: 'Miles, grade, or time'),
+            const SectionLabel('WHICH TRAIL'),
             if (books.isEmpty)
               ScriptLink(
-                '+ new bin',
+                '+ new trail',
                 onTap: () async {
                   await Navigator.push(
                     context,
@@ -136,21 +136,21 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
                 ),
             const SectionLabel('THIS WEEK'),
             ChoiceRow(
-              label: 'On today’s handoffs',
+              label: 'On today’s loops',
               selected: _programme,
               onTap: () => setState(() => _programme = !_programme),
             ),
             ChoiceRow(
-              label: 'Hold',
+              label: 'Mark',
               selected: _starred,
               onTap: () => setState(() => _starred = !_starred),
             ),
             ChoiceRow(
-              label: 'Pickup line',
+              label: 'In the pack',
               selected: _cue,
               onTap: () => setState(() => _cue = !_cue),
             ),
-            const SectionLabel('STATUS'),
+            const SectionLabel('FOOTING'),
             for (final mark in PartMark.values)
               ChoiceRow(
                 label: mark.label,
@@ -160,14 +160,14 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
             Padding(
               padding: const EdgeInsets.only(top: 6, bottom: 8),
               child: Text(
-                'Mark a slip Out when it leaves the desk — call before the lobby closes.',
+                'Mark a loop Steep when the grade bites — turn back before dusk.',
                 style: type.italic(18),
               ),
             ),
             const SectionLabel('A NOTE'),
             HallField(
               controller: _note,
-              hint: 'Where it sits on the desk',
+              hint: 'Where it starts',
               minLines: 2,
               maxLines: 4,
             ),
@@ -175,15 +175,15 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
               const SizedBox(height: 8),
               Text(_error!, style: type.body(14, color: type.wine)),
             ],
-            CenterAction(editing ? 'save the slip >' : 'save this slip >', onTap: _save),
+            CenterAction(editing ? 'save the loop >' : 'save this loop >', onTap: _save),
             if (editing)
               Center(
                 child: TextButton(
                   onPressed: () async {
                     final ok = await confirmHall(
                       context,
-                      title: 'Remove this slip',
-                      message: 'This slip leaves the desk, today’s handoffs, and the line.',
+                      title: 'Remove this loop',
+                      message: 'This loop leaves the map, today’s loops, and the pack.',
                       confirm: 'Remove',
                     );
                     if (!ok || !context.mounted) return;
@@ -191,7 +191,7 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
                     Navigator.pop(context);
                   },
                   child: Text(
-                    'remove this slip',
+                    'remove this loop',
                     style: type.body(15, color: type.muted),
                   ),
                 ),

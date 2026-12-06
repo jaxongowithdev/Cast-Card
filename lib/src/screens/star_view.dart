@@ -21,18 +21,18 @@ class StarView extends ConsumerWidget {
       children: [
         Padding(
           padding: EdgeInsets.fromLTRB(22, top + 18, 22, 0),
-          child: Text('Held', style: type.display(34)),
+          child: Text('Marks', style: type.display(34)),
         ),
         Expanded(
           child: starred.isEmpty
               ? const EmptyStand(
-                  title: 'Nothing held',
-                  message: 'Hold a slip when the recipient is on the way.',
+                  title: 'Nothing marked',
+                  message: 'Mark a loop you want to walk again.',
                 )
               : ListView(
                   padding: const EdgeInsets.fromLTRB(22, 12, 22, 24),
                   children: [
-                    Text('hold here', style: type.italic(26)),
+                    Text('walk again', style: type.italic(26)),
                     const SizedBox(height: 8),
                     for (final piece in starred)
                       PieceTile(

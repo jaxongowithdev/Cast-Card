@@ -4,9 +4,9 @@ enum BookKind {
   fakebook;
 
   String get label => switch (this) {
-        BookKind.studio => 'Lobby bin',
-        BookKind.recital => 'Front desk',
-        BookKind.fakebook => 'Mail room',
+        BookKind.studio => 'River path',
+        BookKind.recital => 'Ridge loop',
+        BookKind.fakebook => 'Town streets',
       };
 
   static BookKind parse(String? raw) {
@@ -23,9 +23,9 @@ enum PartMark {
   restock;
 
   String get label => switch (this) {
-        PartMark.sound => 'Waiting',
-        PartMark.torn => 'Out',
-        PartMark.restock => 'Picked up',
+        PartMark.sound => 'Easy',
+        PartMark.torn => 'Steep',
+        PartMark.restock => 'Done',
       };
 
   static PartMark parse(String? raw) {
@@ -222,7 +222,7 @@ class HallData {
   }
 
   Map<String, dynamic> toJson() => {
-        'app': 'Parcel Slip',
+        'app': 'Cinder Walk',
         'version': 1,
         'light': light,
         'overtureSeen': overtureSeen,
@@ -231,7 +231,7 @@ class HallData {
       };
 
   Map<String, dynamic> toCatalog() => {
-        'app': 'Parcel Slip',
+        'app': 'Cinder Walk',
         'version': 1,
         'light': light,
         'books': books.map((book) => book.toJson()).toList(),
@@ -239,8 +239,8 @@ class HallData {
       };
 
   factory HallData.fromJson(Map<String, dynamic> json) {
-    if (json['app'] != 'Parcel Slip') {
-      throw const FormatException('Not a Parcel Slip desk');
+    if (json['app'] != 'Cinder Walk') {
+      throw const FormatException('Not a Cinder Walk notebook');
     }
     final books = (json['books'] as List<dynamic>? ?? [])
         .map((item) => PracticeBook.fromJson(item as Map<String, dynamic>))

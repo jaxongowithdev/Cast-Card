@@ -26,7 +26,7 @@ class HallView extends ConsumerWidget {
       children: [
         Row(
           children: [
-            Expanded(child: Text('Parcel Slip', style: type.display(34))),
+            Expanded(child: Text('Cinder Walk', style: type.display(34))),
             IconButton(
               visualDensity: VisualDensity.compact,
               onPressed: () => ref.read(hallTabProvider.notifier).state = 2,
@@ -45,13 +45,13 @@ class HallView extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 16),
-        Text('today’s handoffs', style: type.italic(28)),
+        Text('today’s loops', style: type.italic(28)),
         const SizedBox(height: 8),
         if (programme.isEmpty)
           Text(
             data.books.isEmpty
-                ? 'The desk is clear. Add a bin before the next round.'
-                : 'Nothing is due this round.',
+                ? 'The map is clear. Add a trail before the next outing.'
+                : 'Nothing is planned this outing.',
             style: type.body(16),
           )
         else
@@ -61,12 +61,12 @@ class HallView extends ConsumerWidget {
               caption: pieceCaption(piece, data.bookById(piece.bookId)),
               onTap: () => _openPiece(context, piece),
             ),
-        const SectionLabel('THE BINS'),
+        const SectionLabel('THE TRAILS'),
         if (data.books.isEmpty) ...[
-          Text('No slips on the desk yet.', style: type.body(16)),
+          Text('No loops on the map yet.', style: type.body(16)),
           const SizedBox(height: 4),
           Text(
-            'Lobby bin. Front desk. Mail room.',
+            'River path. Ridge loop. Town streets.',
             style: type.body(16),
           ),
         ] else
@@ -76,12 +76,12 @@ class HallView extends ConsumerWidget {
               count: data.piecesIn(book.id).length,
               onTap: () => _openBook(context, book.id),
             ),
-        ScriptLink('+ new bin', onTap: () => _newBook(context)),
-        CenterAction('log a slip >', onTap: () => _filePiece(context)),
-        const SectionLabel('WAITING'),
+        ScriptLink('+ new trail', onTap: () => _newBook(context)),
+        CenterAction('log a loop >', onTap: () => _filePiece(context)),
+        const SectionLabel('ON THE PATH'),
         if (tempo.isEmpty)
           Text(
-            'Mark a slip Out when it leaves the desk — call before the lobby closes.',
+            'Mark a loop Steep when the grade bites — turn back before dusk.',
             style: type.italic(18),
           )
         else
@@ -135,7 +135,7 @@ class _BookLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final type = HallType.of(context);
-    final pieces = count == 1 ? '1 slip' : '$count slips';
+    final pieces = count == 1 ? '1 loop' : '$count loops';
     return InkWell(
       onTap: onTap,
       child: Padding(

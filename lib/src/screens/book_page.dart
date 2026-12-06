@@ -39,7 +39,7 @@ class _BookEditorState extends ConsumerState<BookEditor> {
   void _save() {
     final title = _title.text.trim();
     if (title.isEmpty) {
-      setState(() => _error = 'Name the bin.');
+      setState(() => _error = 'Name the trail.');
       return;
     }
     final existing = widget.book;
@@ -76,19 +76,19 @@ class _BookEditorState extends ConsumerState<BookEditor> {
                 icon: Icon(Icons.arrow_back, color: type.ink),
               ),
             ),
-            Text(editing ? 'Revise the bin' : 'A new bin', style: type.display(34)),
+            Text(editing ? 'Revise the trail' : 'A new trail', style: type.display(34)),
             const SizedBox(height: 8),
             Text(
               editing
-                  ? 'The slips stay in this bin.'
-                  : 'Lobby bin, front desk, or mail room.',
+                  ? 'The loops stay on this trail.'
+                  : 'River path, ridge loop, or town streets.',
               style: type.body(16, color: type.muted),
             ),
             const SectionLabel('TITLE'),
-            HallField(controller: _title, hint: 'Name the bin'),
+            HallField(controller: _title, hint: 'Name the trail'),
             if (_error != null)
               Text(_error!, style: type.body(14, color: type.wine)),
-            const SectionLabel('WHICH BIN'),
+            const SectionLabel('WHICH TRAIL'),
             for (final kind in BookKind.values)
               ChoiceRow(
                 label: kind.label,
@@ -98,12 +98,12 @@ class _BookEditorState extends ConsumerState<BookEditor> {
             const SectionLabel('A NOTE'),
             HallField(
               controller: _note,
-              hint: 'Which door, which counter',
+              hint: 'Which trailhead, which mile',
               minLines: 2,
               maxLines: 4,
             ),
             const SizedBox(height: 12),
-            CenterAction(editing ? 'save the bin >' : 'save this bin >', onTap: _save),
+            CenterAction(editing ? 'save the trail >' : 'save this trail >', onTap: _save),
           ],
         ),
       ),
@@ -123,7 +123,7 @@ class BookDetail extends ConsumerWidget {
     final book = data?.bookById(bookId);
     if (data == null || book == null) {
       return StaffScaffold(
-        body: Center(child: Text('This bin has left the desk.', style: type.body(16))),
+        body: Center(child: Text('This trail has left the map.', style: type.body(16))),
       );
     }
     final pieces = data.piecesIn(book.id);
@@ -146,9 +146,9 @@ class BookDetail extends ConsumerWidget {
               const SizedBox(height: 8),
               Text(book.note, style: type.italic(20, color: type.muted)),
             ],
-            const SectionLabel('THE SLIPS'),
+            const SectionLabel('THE LOOPS'),
             if (pieces.isEmpty)
-              Text('No slips in this bin.', style: type.body(16))
+              Text('No loops on this trail.', style: type.body(16))
             else
               for (final piece in pieces)
                 PieceTile(
@@ -162,7 +162,7 @@ class BookDetail extends ConsumerWidget {
                   },
                 ),
             CenterAction(
-              'log a slip >',
+              'log a loop >',
               onTap: () {
                 Navigator.push(
                   context,
@@ -171,7 +171,7 @@ class BookDetail extends ConsumerWidget {
               },
             ),
             CenterAction(
-              'revise the bin >',
+              'revise the trail >',
               onTap: () {
                 Navigator.push(
                   context,
@@ -184,8 +184,8 @@ class BookDetail extends ConsumerWidget {
                 onPressed: () async {
                   final ok = await confirmHall(
                     context,
-                    title: 'Remove the bin',
-                    message: '“${book.title}” leaves, and the slips inside leave too.',
+                    title: 'Remove the trail',
+                    message: '“${book.title}” leaves, and the loops on it leave too.',
                     confirm: 'Remove',
                   );
                   if (!ok || !context.mounted) return;
@@ -193,7 +193,7 @@ class BookDetail extends ConsumerWidget {
                   Navigator.pop(context);
                 },
                 child: Text(
-                  'remove this bin',
+                  'remove this trail',
                   style: type.body(15, color: type.muted),
                 ),
               ),

@@ -1,4 +1,4 @@
-package com.parcelslip.desk
+package com.cinderwalk.trail
 
 import io.flutter.embedding.android.FlutterActivity
 
