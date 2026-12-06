@@ -67,7 +67,7 @@ void main() {
       await frame();
     }
 
-    await tester.tap(find.text('Light the kiln'));
+    await tester.tap(find.text('Open the box'));
     await tester.pumpAndSettle();
 
     final notes = ProviderScope.containerOf(
@@ -75,22 +75,22 @@ void main() {
     ).read(hallProvider.notifier);
     notes.addBook(const PracticeBook(
       id: '1',
-      title: 'Mug shelf',
+      title: 'Spoon box',
       kind: BookKind.studio,
-      note: 'Stoneware',
+      note: 'Cedar',
     ));
     notes.addBook(const PracticeBook(
       id: '2',
-      title: 'Bowl board',
+      title: 'Fly box',
       kind: BookKind.recital,
       note: 'Saturday',
     ));
     notes.addPiece(const ScorePiece(
       id: 'a',
       bookId: '1',
-      title: 'Breakfast mug',
-      composer: 'Speckled',
-      movement: '12 cm',
+      title: 'Silver spoon',
+      composer: 'Nickel',
+      movement: '7 g',
       onProgramme: true,
       starred: true,
       inCue: true,
@@ -98,9 +98,9 @@ void main() {
     notes.addPiece(const ScorePiece(
       id: 'b',
       bookId: '1',
-      title: 'Ramen bowl',
-      composer: 'Ash glaze',
-      movement: '18 cm',
+      title: 'Dry fly',
+      composer: 'Elk hair',
+      movement: 'size 14',
       onProgramme: true,
       inCue: true,
       mark: PartMark.torn,
@@ -108,9 +108,9 @@ void main() {
     notes.addPiece(const ScorePiece(
       id: 'c',
       bookId: '2',
-      title: 'Stem vase',
-      composer: 'Celadon',
-      movement: '22 cm',
+      title: 'Chartreuse jig',
+      composer: 'Lead',
+      movement: '3 g',
       starred: true,
       mark: PartMark.restock,
     ));
@@ -119,17 +119,17 @@ void main() {
     for (var i = 0; i < 8; i++) {
       await frame();
     }
-    await tester.tap(find.text('SHELF'));
+    await tester.tap(find.text('BOX'));
     await tester.pumpAndSettle();
     for (var i = 0; i < 6; i++) {
       await frame();
     }
-    await tester.tap(find.text('FIRE'));
+    await tester.tap(find.text('TRIP'));
     await tester.pumpAndSettle();
     for (var i = 0; i < 6; i++) {
       await frame();
     }
-    await tester.tap(find.text('DOOR'));
+    await tester.tap(find.text('DOCK'));
     await tester.pumpAndSettle();
     for (var i = 0; i < 8; i++) {
       await frame();

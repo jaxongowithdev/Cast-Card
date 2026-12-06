@@ -39,7 +39,7 @@ class _BookEditorState extends ConsumerState<BookEditor> {
   void _save() {
     final title = _title.text.trim();
     if (title.isEmpty) {
-      setState(() => _error = 'Name the shelf.');
+      setState(() => _error = 'Name the box.');
       return;
     }
     final existing = widget.book;
@@ -76,19 +76,19 @@ class _BookEditorState extends ConsumerState<BookEditor> {
                 icon: Icon(Icons.arrow_back, color: type.ink),
               ),
             ),
-            Text(editing ? 'Revise the shelf' : 'A new shelf', style: type.display(34)),
+            Text(editing ? 'Revise the box' : 'A new box', style: type.display(34)),
             const SizedBox(height: 8),
             Text(
               editing
-                  ? 'The pots stay on this shelf.'
-                  : 'Mug, bowl, or vase.',
+                  ? 'The lures stay in this box.'
+                  : 'Spoon, fly, or jig.',
               style: type.body(16, color: type.muted),
             ),
             const SectionLabel('TITLE'),
-            HallField(controller: _title, hint: 'Name the shelf'),
+            HallField(controller: _title, hint: 'Name the box'),
             if (_error != null)
               Text(_error!, style: type.body(14, color: type.wine)),
-            const SectionLabel('WHICH SHELF'),
+            const SectionLabel('WHICH BOX'),
             for (final kind in BookKind.values)
               ChoiceRow(
                 label: kind.label,
@@ -98,12 +98,12 @@ class _BookEditorState extends ConsumerState<BookEditor> {
             const SectionLabel('A NOTE'),
             HallField(
               controller: _note,
-              hint: 'Which clay, which glaze',
+              hint: 'Which water, which line',
               minLines: 2,
               maxLines: 4,
             ),
             const SizedBox(height: 12),
-            CenterAction(editing ? 'save the shelf >' : 'save this shelf >', onTap: _save),
+            CenterAction(editing ? 'save the box >' : 'save this box >', onTap: _save),
           ],
         ),
       ),
@@ -123,7 +123,7 @@ class BookDetail extends ConsumerWidget {
     final book = data?.bookById(bookId);
     if (data == null || book == null) {
       return StaffScaffold(
-        body: Center(child: Text('This shelf has left the studio.', style: type.body(16))),
+        body: Center(child: Text('This box has left the boat.', style: type.body(16))),
       );
     }
     final pieces = data.piecesIn(book.id);
@@ -146,9 +146,9 @@ class BookDetail extends ConsumerWidget {
               const SizedBox(height: 8),
               Text(book.note, style: type.italic(20, color: type.muted)),
             ],
-            const SectionLabel('THE POTS'),
+            const SectionLabel('THE LURES'),
             if (pieces.isEmpty)
-              Text('No pots on this shelf.', style: type.body(16))
+              Text('No lures in this box.', style: type.body(16))
             else
               for (final piece in pieces)
                 PieceTile(
@@ -162,7 +162,7 @@ class BookDetail extends ConsumerWidget {
                   },
                 ),
             CenterAction(
-              'throw a pot >',
+              'tie a lure >',
               onTap: () {
                 Navigator.push(
                   context,
@@ -171,7 +171,7 @@ class BookDetail extends ConsumerWidget {
               },
             ),
             CenterAction(
-              'revise the shelf >',
+              'revise the box >',
               onTap: () {
                 Navigator.push(
                   context,
@@ -184,8 +184,8 @@ class BookDetail extends ConsumerWidget {
                 onPressed: () async {
                   final ok = await confirmHall(
                     context,
-                    title: 'Remove the shelf',
-                    message: '“${book.title}” leaves, and the pots on it leave too.',
+                    title: 'Remove the box',
+                    message: '“${book.title}” leaves, and the lures in it leave too.',
                     confirm: 'Remove',
                   );
                   if (!ok || !context.mounted) return;
@@ -193,7 +193,7 @@ class BookDetail extends ConsumerWidget {
                   Navigator.pop(context);
                 },
                 child: Text(
-                  'remove this shelf',
+                  'remove this box',
                   style: type.body(15, color: type.muted),
                 ),
               ),

@@ -1,11 +1,11 @@
 {
-    "name": "Parcel Slip",
-    "short_name": "Parcel Slip",
+    "name": "Cast Card",
+    "short_name": "Cast Card",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#F4EFE8",
-    "theme_color": "#163E42",
-    "description": "A private front-desk parcel log.",
+    "background_color": "#E7F0F4",
+    "theme_color": "#0B1E33",
+    "description": "A private offline tackle log.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

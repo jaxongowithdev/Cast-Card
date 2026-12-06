@@ -12,25 +12,25 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: UserScreen()));
     await tester.pumpAndSettle();
 
-    expect(find.text('Kiln Note'), findsOneWidget);
-    expect(find.text('Light the kiln'), findsOneWidget);
+    expect(find.text('Cast Card'), findsOneWidget);
+    expect(find.text('Open the box'), findsOneWidget);
     expect(find.text('SKIP'), findsOneWidget);
 
-    await tester.tap(find.text('Light the kiln'));
+    await tester.tap(find.text('Open the box'));
     await tester.pumpAndSettle();
 
-    expect(find.text('this week’s firing'), findsOneWidget);
-    expect(find.text('THE SHELVES'), findsOneWidget);
-    expect(find.text('No pots on the shelf yet.'), findsOneWidget);
-    expect(find.text('throw a pot >'), findsOneWidget);
-    expect(find.text('IN THE KILN'), findsOneWidget);
+    expect(find.text('this week’s water'), findsOneWidget);
+    expect(find.text('THE BOXES'), findsOneWidget);
+    expect(find.text('No lures in the box yet.'), findsOneWidget);
+    expect(find.text('tie a lure >'), findsOneWidget);
+    expect(find.text('ON THE LINE'), findsOneWidget);
     expect(find.textContaining('Saturday'), findsOneWidget);
 
-    await tester.tap(find.text('SHELF'));
+    await tester.tap(find.text('BOX'));
     await tester.pumpAndSettle();
-    expect(find.text('No shelves yet'), findsOneWidget);
+    expect(find.text('No boxes yet'), findsOneWidget);
     expect(
-      find.text('Start a mug shelf, a bowl shelf, or a vase shelf.'),
+      find.text('Start a spoon box, a fly box, or a jig box.'),
       findsOneWidget,
     );
 
@@ -38,22 +38,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Nothing starred'), findsOneWidget);
 
-    await tester.tap(find.text('FIRE'));
+    await tester.tap(find.text('TRIP'));
     await tester.pumpAndSettle();
     expect(find.text('The queue is clear'), findsOneWidget);
 
-    await tester.tap(find.text('DOOR'));
+    await tester.tap(find.text('DOCK'));
     await tester.pumpAndSettle();
-    expect(find.text('Day clay'), findsOneWidget);
-    expect(find.text('Night kiln'), findsOneWidget);
+    expect(find.text('Day water'), findsOneWidget);
+    expect(find.text('Night dock'), findsOneWidget);
     expect(find.text('Match the phone'), findsOneWidget);
-    expect(find.text('Export kiln'), findsOneWidget);
-    expect(find.text('Restore kiln'), findsOneWidget);
+    expect(find.text('Export box'), findsOneWidget);
+    expect(find.text('Restore box'), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.text('Version 1.0.0  ·  Offline kiln log'),
+      find.text('Version 1.0.0  ·  Offline tackle log'),
       120,
     );
-    expect(find.text('Version 1.0.0  ·  Offline kiln log'), findsOneWidget);
+    expect(find.text('Version 1.0.0  ·  Offline tackle log'), findsOneWidget);
     expect(find.text('No account. No tracking. Local only.'), findsOneWidget);
   });
 
@@ -68,21 +68,21 @@ void main() {
     await tester.tap(find.text('SKIP'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('+ new shelf'));
+    await tester.tap(find.text('+ new box'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'Stoneware');
-    await tester.tap(find.text('save this shelf >'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Stoneware'), findsWidgets);
-
-    await tester.tap(find.text('throw a pot >'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'Breakfast mug');
-    await tester.tap(find.text('save this pot >'));
+    await tester.enterText(find.byType(TextField).first, 'Cedar');
+    await tester.tap(find.text('save this box >'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Breakfast mug'), findsOneWidget);
-    expect(find.text('No pots on the shelf yet.'), findsNothing);
+    expect(find.text('Cedar'), findsWidgets);
+
+    await tester.tap(find.text('tie a lure >'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'Silver spoon');
+    await tester.tap(find.text('save this lure >'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Silver spoon'), findsOneWidget);
+    expect(find.text('No lures in the box yet.'), findsNothing);
   });
 }

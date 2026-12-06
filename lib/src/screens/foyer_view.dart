@@ -21,22 +21,22 @@ class FoyerView extends ConsumerWidget {
     return ListView(
       padding: EdgeInsets.fromLTRB(22, top + 18, 22, 36),
       children: [
-        Text('Door', style: type.display(34)),
+        Text('Dock', style: type.display(34)),
         const SizedBox(height: 22),
-        Text('Kiln Note', style: type.italic(34)),
+        Text('Cast Card', style: type.italic(34)),
         const SizedBox(height: 10),
         Text(
-          'A private kiln log. Nothing leaves this phone.',
+          'A private tackle log. Nothing leaves this phone.',
           style: type.body(16),
         ),
         const SectionLabel('LIGHT'),
         ChoiceRow(
-          label: 'Day clay',
+          label: 'Day water',
           selected: light == 'ivory',
           onTap: () => ref.read(hallProvider.notifier).setLight('ivory'),
         ),
         ChoiceRow(
-          label: 'Night kiln',
+          label: 'Night dock',
           selected: light == 'concert',
           onTap: () => ref.read(hallProvider.notifier).setLight('concert'),
         ),
@@ -45,19 +45,19 @@ class FoyerView extends ConsumerWidget {
           selected: light == 'phone',
           onTap: () => ref.read(hallProvider.notifier).setLight('phone'),
         ),
-        const SectionLabel('STUDIO'),
+        const SectionLabel('BOAT'),
         _CatalogRow(
-          label: 'Export kiln',
+          label: 'Export box',
           trailing: 'JSON >',
           onTap: () => _export(context, ref),
         ),
         _CatalogRow(
-          label: 'Restore kiln',
+          label: 'Restore box',
           trailing: '< FILE',
           onTap: () => _restore(context, ref),
         ),
         const SectionLabel('ABOUT'),
-        Text('Version 1.0.0  ·  Offline kiln log', style: type.body(16)),
+        Text('Version 1.0.0  ·  Offline tackle log', style: type.body(16)),
         const SizedBox(height: 6),
         Text('No account. No tracking. Local only.', style: type.body(16)),
       ],
@@ -70,7 +70,7 @@ class FoyerView extends ConsumerWidget {
       await shareHallJson(json);
     } catch (_) {
       if (!context.mounted) return;
-      _note(context, 'Could not export the kiln.');
+      _note(context, 'Could not export the box.');
     }
   }
 
@@ -85,19 +85,19 @@ class FoyerView extends ConsumerWidget {
       if (bytes == null || !context.mounted) return;
       final ok = await confirmHall(
         context,
-        title: 'Restore kiln',
-        message: 'This replaces every shelf and pot on this phone.',
+        title: 'Restore box',
+        message: 'This replaces every box and lure on this phone.',
         confirm: 'Restore',
       );
       if (!ok || !context.mounted) return;
       ref.read(hallProvider.notifier).restoreCatalog(utf8.decode(bytes));
-      _note(context, 'The kiln is restored.');
+      _note(context, 'The box is restored.');
     } on FormatException {
       if (!context.mounted) return;
-      _note(context, 'That file is not a Kiln Note log.');
+      _note(context, 'That file is not a Cast Card log.');
     } catch (_) {
       if (!context.mounted) return;
-      _note(context, 'Could not restore the kiln.');
+      _note(context, 'Could not restore the box.');
     }
   }
 

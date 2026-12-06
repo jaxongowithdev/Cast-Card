@@ -4,23 +4,23 @@ import 'package:flutter/services.dart';
 import '../models/hall_data.dart';
 
 class HallPalette {
-  static const ivory = Color(0xFFF4EFE8);
-  static const ink = Color(0xFF241C18);
-  static const muted = Color(0xFF6E625C);
-  static const line = Color(0xFFE6DDD2);
-  static const wine = Color(0xFF1F6F78);
-  static const gold = Color(0xFFC46A3A);
-  static const key = Color(0xFFF4EFE8);
-  static const stage = Color(0xFF163E42);
-  static const cream = Color(0xFFFFFBF7);
-  static const blush = Color(0xFFD7E4E2);
-  static const mist = Color(0xFF8FB0B2);
+  static const ivory = Color(0xFFE7F0F4);
+  static const ink = Color(0xFF12202B);
+  static const muted = Color(0xFF5A6E7C);
+  static const line = Color(0xFFD0DEE6);
+  static const wine = Color(0xFF1C4E89);
+  static const gold = Color(0xFFE23D3D);
+  static const key = Color(0xFFE7F0F4);
+  static const stage = Color(0xFF0B1E33);
+  static const cream = Color(0xFFF4FAFC);
+  static const blush = Color(0xFFC5D6E4);
+  static const mist = Color(0xFF8AA4B8);
 
-  static const night = Color(0xFF141816);
-  static const nightInk = Color(0xFFF4EFE8);
-  static const nightMuted = Color(0xFFC4B8AE);
-  static const nightLine = Color(0xFF2E3836);
-  static const nightWine = Color(0xFF7EC8C4);
+  static const night = Color(0xFF0C141C);
+  static const nightInk = Color(0xFFE7F0F4);
+  static const nightMuted = Color(0xFFB7C6D2);
+  static const nightLine = Color(0xFF243240);
+  static const nightWine = Color(0xFF8EBFEE);
 }
 
 class HallType {
@@ -98,16 +98,12 @@ class StaffPainter extends CustomPainter {
     final paint = Paint()
       ..color = type.line
       ..strokeWidth = 1;
-    var y = 0.0;
-    var row = 0;
-    while (y < size.height) {
+    const step = 42.0;
+    for (var y = step; y < size.height; y += step) {
       canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
-      final shift = row.isEven ? 0.0 : 28.0;
-      for (var x = shift; x < size.width; x += 56) {
-        canvas.drawLine(Offset(x, y), Offset(x, y + 36), paint);
-      }
-      y += 36;
-      row++;
+    }
+    for (var x = step; x < size.width; x += step) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
     }
   }
 
@@ -154,13 +150,13 @@ class PianoBar extends StatelessWidget {
   final int index;
   final ValueChanged<int> onSelect;
 
-  static const labels = ['KILN', 'SHELF', 'PIN', 'FIRE', 'DOOR'];
+  static const labels = ['CAST', 'BOX', 'PIN', 'TRIP', 'DOCK'];
   static const icons = [
-    Icons.local_fire_department_outlined,
-    Icons.view_column_outlined,
+    Icons.waves,
+    Icons.inbox_outlined,
     Icons.push_pin_outlined,
-    Icons.whatshot_outlined,
-    Icons.door_sliding_outlined,
+    Icons.sailing,
+    Icons.anchor,
   ];
 
   @override
@@ -223,31 +219,42 @@ class HallClef extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomPaint(
       size: Size(height * 0.72, height),
-      painter: const _JarPainter(),
+      painter: const _BobberPainter(),
     );
   }
 }
 
-class _JarPainter extends CustomPainter {
-  const _JarPainter();
+class _BobberPainter extends CustomPainter {
+  const _BobberPainter();
 
   @override
   void paint(Canvas canvas, Size size) {
-    final pot = RRect.fromRectAndRadius(
-      Rect.fromLTWH(size.width * 0.16, size.height * 0.32, size.width * 0.68, size.height * 0.5),
-      Radius.circular(size.width * 0.22),
+    final stem = Paint()
+      ..color = HallPalette.cream
+      ..strokeWidth = size.width * 0.045
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(
+      Offset(size.width * 0.5, size.height * 0.02),
+      Offset(size.width * 0.5, size.height * 0.26),
+      stem,
     );
-    canvas.drawRRect(pot, Paint()..color = HallPalette.cream);
-    canvas.drawRRect(
-      pot,
+    final center = Offset(size.width * 0.5, size.height * 0.58);
+    final radius = size.width * 0.34;
+    canvas.drawCircle(center, radius, Paint()..color = HallPalette.cream);
+    canvas.save();
+    canvas.clipPath(Path()..addOval(Rect.fromCircle(center: center, radius: radius)));
+    canvas.drawRect(
+      Rect.fromLTWH(0, center.dy - radius * 0.22, size.width, radius * 0.44),
+      Paint()..color = HallPalette.gold,
+    );
+    canvas.restore();
+    canvas.drawCircle(
+      center,
+      radius,
       Paint()
         ..color = HallPalette.ink
         ..style = PaintingStyle.stroke
-        ..strokeWidth = size.width * 0.05,
-    );
-    canvas.drawRect(
-      Rect.fromLTWH(size.width * 0.22, size.height * 0.5, size.width * 0.56, size.height * 0.1),
-      Paint()..color = HallPalette.wine,
+        ..strokeWidth = size.width * 0.045,
     );
   }
 

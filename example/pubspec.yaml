@@ -1,5 +1,5 @@
 name: DoseTrack_example
-description: "Kiln Note — a private offline firing log."
+description: "Cast Card — a private offline tackle log."
 publish_to: 'none'
 version: 1.0.0+1
 environment:

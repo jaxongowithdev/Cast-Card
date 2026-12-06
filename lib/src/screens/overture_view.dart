@@ -19,7 +19,7 @@ class OvertureView extends ConsumerWidget {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(28, 8, 28, 24),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Align(
                   alignment: Alignment.centerRight,
@@ -32,12 +32,17 @@ class OvertureView extends ConsumerWidget {
                   ),
                 ),
                 const Spacer(flex: 4),
-                const HallClef(height: 96),
+                const Center(child: HallClef(height: 96)),
                 const SizedBox(height: 24),
-                Text('Kiln Note', style: type.display(48, color: Colors.white)),
+                Text(
+                  'Cast Card',
+                  textAlign: TextAlign.center,
+                  style: type.display(48, color: Colors.white),
+                ),
                 const SizedBox(height: 12),
                 Text(
-                  'A firing log for the studio. One shelf per clay. Know which pot is still leather-hard before Saturday.',
+                  'A tackle log for the boat. One box per lure. Know which hook is still sharp before Saturday.',
+                  textAlign: TextAlign.center,
                   style: type.body(17, color: HallPalette.blush),
                 ),
                 const Spacer(flex: 5),
@@ -52,7 +57,7 @@ class OvertureView extends ConsumerWidget {
                     ),
                     onPressed: () => ref.read(hallProvider.notifier).finishOverture(),
                     child: const Text(
-                      'Light the kiln',
+                      'Open the box',
                       style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                     ),
                   ),
