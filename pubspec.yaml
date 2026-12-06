@@ -1,5 +1,5 @@
 name: user_screen
-description: "Jar Row — a private offline pantry list. Keep cupboards, jars, and the week’s shopping on this phone."
+description: "Parcel Slip — a private front-desk log for boxes and mailers."
 version: 1.0.0+1
 
 environment:

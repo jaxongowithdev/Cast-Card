@@ -56,11 +56,11 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
     final title = _title.text.trim();
     final bookId = _bookId;
     if (title.isEmpty) {
-      setState(() => _error = 'Name the jar.');
+      setState(() => _error = 'Name the slip.');
       return;
     }
     if (bookId == null) {
-      setState(() => _error = 'Add a cupboard before saving a jar.');
+      setState(() => _error = 'Add a bin before logging a slip.');
       return;
     }
     final existing = widget.piece;
@@ -104,17 +104,17 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
                 icon: Icon(Icons.arrow_back, color: type.ink),
               ),
             ),
-            Text(editing ? 'The jar' : 'Add a jar', style: type.display(34)),
+            Text(editing ? 'The slip' : 'Log a slip', style: type.display(34)),
             const SectionLabel('TITLE'),
-            HallField(controller: _title, hint: 'Name the jar'),
-            const SectionLabel('BRAND'),
-            HallField(controller: _composer, hint: 'Brand or maker'),
-            const SectionLabel('SIZE'),
-            HallField(controller: _movement, hint: 'Size, aisle, or count'),
-            const SectionLabel('WHICH CUPBOARD'),
+            HallField(controller: _title, hint: 'Name the slip'),
+            const SectionLabel('CARRIER'),
+            HallField(controller: _composer, hint: 'Carrier or sender'),
+            const SectionLabel('LABEL'),
+            HallField(controller: _movement, hint: 'Size, desk, or code'),
+            const SectionLabel('WHICH BIN'),
             if (books.isEmpty)
               ScriptLink(
-                '+ new cupboard',
+                '+ new bin',
                 onTap: () async {
                   await Navigator.push(
                     context,
@@ -136,21 +136,21 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
                 ),
             const SectionLabel('THIS WEEK'),
             ChoiceRow(
-              label: 'On this week’s meals',
+              label: 'On today’s handoffs',
               selected: _programme,
               onTap: () => setState(() => _programme = !_programme),
             ),
             ChoiceRow(
-              label: 'Pin',
+              label: 'Hold',
               selected: _starred,
               onTap: () => setState(() => _starred = !_starred),
             ),
             ChoiceRow(
-              label: 'Shopping list',
+              label: 'Pickup line',
               selected: _cue,
               onTap: () => setState(() => _cue = !_cue),
             ),
-            const SectionLabel('HOW FULL'),
+            const SectionLabel('STATUS'),
             for (final mark in PartMark.values)
               ChoiceRow(
                 label: mark.label,
@@ -160,14 +160,14 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
             Padding(
               padding: const EdgeInsets.only(top: 6, bottom: 8),
               child: Text(
-                'Mark a jar Running low when the lid is nearly empty — buy it before the Sunday shop.',
+                'Mark a slip Out when it leaves the desk — call before the lobby closes.',
                 style: type.italic(18),
               ),
             ),
             const SectionLabel('A NOTE'),
             HallField(
               controller: _note,
-              hint: 'Where it sits in the cupboard',
+              hint: 'Where it sits on the desk',
               minLines: 2,
               maxLines: 4,
             ),
@@ -175,15 +175,15 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
               const SizedBox(height: 8),
               Text(_error!, style: type.body(14, color: type.wine)),
             ],
-            CenterAction(editing ? 'save the jar →' : 'save this jar →', onTap: _save),
+            CenterAction(editing ? 'save the slip >' : 'save this slip >', onTap: _save),
             if (editing)
               Center(
                 child: TextButton(
                   onPressed: () async {
                     final ok = await confirmHall(
                       context,
-                      title: 'Remove this jar',
-                      message: 'This jar leaves the shelf, the meals, and the shopping list.',
+                      title: 'Remove this slip',
+                      message: 'This slip leaves the desk, today’s handoffs, and the line.',
                       confirm: 'Remove',
                     );
                     if (!ok || !context.mounted) return;
@@ -191,7 +191,7 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
                     Navigator.pop(context);
                   },
                   child: Text(
-                    'remove this jar',
+                    'remove this slip',
                     style: type.body(15, color: type.muted),
                   ),
                 ),

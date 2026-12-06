@@ -21,22 +21,22 @@ class FoyerView extends ConsumerWidget {
     return ListView(
       padding: EdgeInsets.fromLTRB(22, top + 18, 22, 36),
       children: [
-        Text('Door', style: type.display(34)),
+        Text('Gate', style: type.display(34)),
         const SizedBox(height: 22),
-        Text('Jar Row', style: type.italic(34)),
+        Text('Parcel Slip', style: type.italic(34)),
         const SizedBox(height: 10),
         Text(
-          'A private pantry list. Nothing leaves this phone.',
+          'A private desk log. Nothing leaves this phone.',
           style: type.body(16),
         ),
         const SectionLabel('LIGHT'),
         ChoiceRow(
-          label: 'Warm linen',
+          label: 'Day paper',
           selected: light == 'ivory',
           onTap: () => ref.read(hallProvider.notifier).setLight('ivory'),
         ),
         ChoiceRow(
-          label: 'After dark',
+          label: 'Night desk',
           selected: light == 'concert',
           onTap: () => ref.read(hallProvider.notifier).setLight('concert'),
         ),
@@ -45,19 +45,19 @@ class FoyerView extends ConsumerWidget {
           selected: light == 'phone',
           onTap: () => ref.read(hallProvider.notifier).setLight('phone'),
         ),
-        const SectionLabel('SHELF'),
+        const SectionLabel('DESK'),
         _CatalogRow(
-          label: 'Export shelf',
-          trailing: 'JSON →',
+          label: 'Export desk',
+          trailing: 'JSON >',
           onTap: () => _export(context, ref),
         ),
         _CatalogRow(
-          label: 'Restore shelf',
+          label: 'Restore desk',
           trailing: '← FILE',
           onTap: () => _restore(context, ref),
         ),
         const SectionLabel('ABOUT'),
-        Text('Version 1.0.0  ·  Offline pantry list', style: type.body(16)),
+        Text('Version 1.0.0  ·  Offline parcel desk', style: type.body(16)),
         const SizedBox(height: 6),
         Text('No account. No tracking. Local only.', style: type.body(16)),
       ],
@@ -70,7 +70,7 @@ class FoyerView extends ConsumerWidget {
       await shareHallJson(json);
     } catch (_) {
       if (!context.mounted) return;
-      _note(context, 'Could not export the shelf.');
+      _note(context, 'Could not export the desk.');
     }
   }
 
@@ -85,19 +85,19 @@ class FoyerView extends ConsumerWidget {
       if (bytes == null || !context.mounted) return;
       final ok = await confirmHall(
         context,
-        title: 'Restore shelf',
-        message: 'This replaces every cupboard and jar on this phone.',
+        title: 'Restore desk',
+        message: 'This replaces every bin and slip on this phone.',
         confirm: 'Restore',
       );
       if (!ok || !context.mounted) return;
       ref.read(hallProvider.notifier).restoreCatalog(utf8.decode(bytes));
-      _note(context, 'The shelf is restored.');
+      _note(context, 'The desk is restored.');
     } on FormatException {
       if (!context.mounted) return;
-      _note(context, 'That file is not a Jar Row shelf.');
+      _note(context, 'That file is not a Parcel Slip desk.');
     } catch (_) {
       if (!context.mounted) return;
-      _note(context, 'Could not restore the shelf.');
+      _note(context, 'Could not restore the desk.');
     }
   }
 

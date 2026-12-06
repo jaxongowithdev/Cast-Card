@@ -10,13 +10,14 @@ class OvertureView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final type = HallType.of(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
-      child: ColoredBox(
-        color: HallPalette.ivory,
-        child: SafeArea(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: HallPalette.ink,
+        body: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(28, 8, 28, 20),
+            padding: const EdgeInsets.fromLTRB(28, 8, 28, 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -27,7 +28,7 @@ class OvertureView extends ConsumerWidget {
                     child: const Text(
                       'SKIP',
                       style: TextStyle(
-                        color: HallPalette.blush,
+                        color: HallPalette.mist,
                         fontSize: 13,
                         letterSpacing: 1.6,
                         fontWeight: FontWeight.w700,
@@ -35,42 +36,32 @@ class OvertureView extends ConsumerWidget {
                     ),
                   ),
                 ),
-                const Spacer(flex: 3),
-                const HallClef(height: 92),
-                const SizedBox(height: 22),
-                const Text(
-                  'Jar Row',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 46,
-                    letterSpacing: -1,
-                    color: HallPalette.ink,
-                    height: 1,
-                  ),
-                ),
-                const SizedBox(height: 14),
-                const Text(
-                  'A quiet pantry list. One cupboard per room. Know which jar is running low before the Sunday shop.',
-                  style: TextStyle(
-                    fontSize: 17,
-                    height: 1.45,
-                    color: HallPalette.blush,
-                  ),
-                ),
                 const Spacer(flex: 4),
+                const HallClef(height: 88),
+                const SizedBox(height: 28),
+                Text('Parcel Slip', style: type.display(44, color: Colors.white)),
+                const SizedBox(height: 14),
+                Text(
+                  'A front-desk log for boxes and mailers. One bin per door. Know which slip is still waiting before the lobby closes.',
+                  style: type.body(17, color: Colors.white),
+                ),
+                const Spacer(flex: 5),
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton(
                     style: FilledButton.styleFrom(
                       backgroundColor: HallPalette.gold,
-                      foregroundColor: Colors.white,
+                      foregroundColor: HallPalette.ink,
                       padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                     ),
                     onPressed: () => ref.read(hallProvider.notifier).finishOverture(),
                     child: const Text(
-                      'Open the shelf',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                      'Open the desk',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ),

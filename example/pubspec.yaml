@@ -1,5 +1,5 @@
 name: DoseTrack_example
-description: "Jar Row — a private offline pantry list."
+description: "Parcel Slip — a private front-desk parcel log."
 publish_to: 'none'
 version: 1.0.0+1
 environment:

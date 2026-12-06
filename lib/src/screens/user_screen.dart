@@ -12,6 +12,7 @@ class UserScreen extends ConsumerWidget {
   ThemeData _theme(HallType type) {
     return ThemeData(
       useMaterial3: true,
+      fontFamily: 'Roboto',
       brightness: type.dark ? Brightness.dark : Brightness.light,
       scaffoldBackgroundColor: type.paper,
       colorScheme: ColorScheme(
@@ -40,7 +41,7 @@ class UserScreen extends ConsumerWidget {
     };
 
     return MaterialApp(
-      title: 'Jar Row',
+      title: 'Parcel Slip',
       debugShowCheckedModeBanner: false,
       theme: _theme(const HallType(false)),
       darkTheme: _theme(const HallType(true)),

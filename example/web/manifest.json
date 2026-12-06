@@ -1,11 +1,11 @@
 {
-    "name": "Jar Row",
-    "short_name": "Jar Row",
+    "name": "Parcel Slip",
+    "short_name": "Parcel Slip",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#F6F1E8",
-    "theme_color": "#2F6B4F",
-    "description": "A private offline pantry list.",
+    "background_color": "#EEF2F6",
+    "theme_color": "#1A2744",
+    "description": "A private front-desk parcel log.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
