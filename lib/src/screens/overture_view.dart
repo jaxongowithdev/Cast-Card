@@ -11,12 +11,12 @@ class OvertureView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: SystemUiOverlayStyle.dark,
       child: ColoredBox(
-        color: HallPalette.wine,
+        color: HallPalette.ivory,
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(28, 8, 28, 12),
+            padding: const EdgeInsets.fromLTRB(28, 8, 28, 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -29,37 +29,28 @@ class OvertureView extends ConsumerWidget {
                       style: TextStyle(
                         color: HallPalette.blush,
                         fontSize: 13,
-                        letterSpacing: 2.4,
-                        fontWeight: FontWeight.w600,
+                        letterSpacing: 1.6,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
                 ),
-                const Spacer(flex: 5),
+                const Spacer(flex: 3),
+                const HallClef(height: 92),
+                const SizedBox(height: 22),
                 const Text(
-                  'I.',
+                  'Jar Row',
                   style: TextStyle(
-                    fontFamily: 'CormorantGaramond',
-                    fontStyle: FontStyle.italic,
-                    fontSize: 40,
-                    color: HallPalette.gold,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 46,
+                    letterSpacing: -1,
+                    color: HallPalette.ink,
                     height: 1,
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 14),
                 const Text(
-                  'Etude Hall',
-                  style: TextStyle(
-                    fontFamily: 'CormorantGaramond',
-                    fontWeight: FontWeight.w500,
-                    fontSize: 48,
-                    color: HallPalette.cream,
-                    height: 1,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                const Text(
-                  'A recital catalog for the week. One book per studio. Know which score sits in which stand before the concert.',
+                  'A quiet pantry list. One cupboard per room. Know which jar is running low before the Sunday shop.',
                   style: TextStyle(
                     fontSize: 17,
                     height: 1.45,
@@ -67,26 +58,21 @@ class OvertureView extends ConsumerWidget {
                   ),
                 ),
                 const Spacer(flex: 4),
-                Row(
-                  children: [
-                    const Text(
-                      'mv. 1',
-                      style: TextStyle(fontSize: 15, color: HallPalette.mist),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: HallPalette.gold,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                     ),
-                    const Spacer(),
-                    TextButton(
-                      onPressed: () => ref.read(hallProvider.notifier).finishOverture(),
-                      child: const Text(
-                        'ATTACCA →',
-                        style: TextStyle(
-                          color: HallPalette.gold,
-                          fontSize: 15,
-                          letterSpacing: 1.6,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
+                    onPressed: () => ref.read(hallProvider.notifier).finishOverture(),
+                    child: const Text(
+                      'Open the shelf',
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                     ),
-                  ],
+                  ),
                 ),
               ],
             ),

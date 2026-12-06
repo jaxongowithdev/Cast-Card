@@ -40,7 +40,7 @@ class UserScreen extends ConsumerWidget {
     };
 
     return MaterialApp(
-      title: 'Etude Hall',
+      title: 'Jar Row',
       debugShowCheckedModeBanner: false,
       theme: _theme(const HallType(false)),
       darkTheme: _theme(const HallType(true)),

@@ -4,23 +4,23 @@ import 'package:flutter/services.dart';
 import '../models/hall_data.dart';
 
 class HallPalette {
-  static const ivory = Color(0xFFF7F1E3);
-  static const ink = Color(0xFF1A1610);
-  static const muted = Color(0xFF5C564C);
-  static const line = Color(0xFFCCC6BA);
-  static const wine = Color(0xFF7A1F3E);
-  static const gold = Color(0xFFC8A028);
-  static const key = Color(0xFFF3ECDC);
-  static const stage = Color(0xFF191814);
-  static const cream = Color(0xFFF8EDE8);
-  static const blush = Color(0xFFE8D0D4);
-  static const mist = Color(0xFFCDB0B6);
+  static const ivory = Color(0xFFF6F1E8);
+  static const ink = Color(0xFF243028);
+  static const muted = Color(0xFF6A645C);
+  static const line = Color(0xFFE2D9CC);
+  static const wine = Color(0xFFC4532A);
+  static const gold = Color(0xFF2F6B4F);
+  static const key = Color(0xFFE7F0E4);
+  static const stage = Color(0xFF1E3A2F);
+  static const cream = Color(0xFFFFF8F2);
+  static const blush = Color(0xFF5E6B62);
+  static const mist = Color(0xFF8AA090);
 
-  static const night = Color(0xFF1A1214);
-  static const nightInk = Color(0xFFF6F1E6);
-  static const nightMuted = Color(0xFFC4B4AA);
-  static const nightLine = Color(0xFF3A2C30);
-  static const nightWine = Color(0xFFE7B3C2);
+  static const night = Color(0xFF14201B);
+  static const nightInk = Color(0xFFF3EEE6);
+  static const nightMuted = Color(0xFFB7C2B8);
+  static const nightLine = Color(0xFF2C3B34);
+  static const nightWine = Color(0xFFF0A07A);
 }
 
 class HallType {
@@ -38,22 +38,21 @@ class HallType {
   Color get line => dark ? HallPalette.nightLine : HallPalette.line;
   Color get wine => dark ? HallPalette.nightWine : HallPalette.wine;
 
-  TextStyle display(double size, {Color? color, FontWeight weight = FontWeight.w500}) {
+  TextStyle display(double size, {Color? color, FontWeight weight = FontWeight.w700}) {
     return TextStyle(
-      fontFamily: 'CormorantGaramond',
       fontSize: size,
       fontWeight: weight,
+      letterSpacing: -0.4,
       color: color ?? ink,
-      height: 1.05,
+      height: 1.08,
     );
   }
 
-  TextStyle italic(double size, {Color? color, FontWeight weight = FontWeight.w500}) {
+  TextStyle italic(double size, {Color? color, FontWeight weight = FontWeight.w600}) {
     return TextStyle(
-      fontFamily: 'CormorantGaramond',
       fontSize: size,
       fontWeight: weight,
-      fontStyle: FontStyle.italic,
+      letterSpacing: -0.2,
       color: color ?? ink,
       height: 1.2,
     );
@@ -71,9 +70,9 @@ class HallType {
   TextStyle kicker() {
     return TextStyle(
       fontSize: 12,
-      fontWeight: FontWeight.w600,
-      letterSpacing: 2.2,
-      color: wine,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 1.4,
+      color: HallPalette.gold,
       height: 1.2,
     );
   }
@@ -93,24 +92,21 @@ class StaffPainter extends CustomPainter {
 
   final HallType type;
 
-  static const _lineGap = 8.0;
-  static const _staffGap = 64.0;
-  static const _period = (_lineGap * 4) + _staffGap;
-
   @override
   void paint(Canvas canvas, Size size) {
     canvas.drawRect(Offset.zero & size, Paint()..color = type.paper);
-    final paint = Paint()
-      ..color = type.line
-      ..strokeWidth = 1;
-    var y = 36.0;
+    final band = Paint()..color = type.line;
+    canvas.drawRect(Rect.fromLTWH(0, 0, size.width, 8), Paint()..color = HallPalette.gold);
+    var y = 148.0;
     while (y < size.height) {
-      for (var i = 0; i < 5; i++) {
-        final lineY = y + i * _lineGap;
-        if (lineY > size.height) break;
-        canvas.drawLine(Offset(0, lineY), Offset(size.width, lineY), paint);
-      }
-      y += _period;
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(16, y, size.width - 32, 8),
+          const Radius.circular(4),
+        ),
+        band,
+      );
+      y += 176;
     }
   }
 
@@ -157,85 +153,64 @@ class PianoBar extends StatelessWidget {
   final int index;
   final ValueChanged<int> onSelect;
 
-  static const labels = ['HALL', 'BOOKS', 'STAR', 'CUE', 'FOYER'];
+  static const labels = ['ROW', 'JARS', 'STAR', 'LIST', 'DOOR'];
+  static const icons = [
+    Icons.grid_view_rounded,
+    Icons.kitchen_outlined,
+    Icons.star_border_rounded,
+    Icons.checklist_rounded,
+    Icons.door_sliding_outlined,
+  ];
 
   @override
   Widget build(BuildContext context) {
     final bottom = MediaQuery.paddingOf(context).bottom;
     return ColoredBox(
       color: HallPalette.stage,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(
-            height: 78,
-            child: CustomPaint(
-              painter: const _PianoPainter(),
-              child: Row(
-                children: [
-                  for (var i = 0; i < labels.length; i++)
-                    Expanded(
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: () => onSelect(i),
-                        child: Align(
-                          alignment: const Alignment(0, 0.55),
-                          child: Text(
-                            labels[i],
-                            style: TextStyle(
-                              fontSize: 11,
-                              letterSpacing: 1.4,
-                              fontWeight: FontWeight.w700,
-                              color: i == index ? HallPalette.wine : HallPalette.ink,
-                            ),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + bottom),
+        child: Row(
+          children: [
+            for (var i = 0; i < labels.length; i++)
+              Expanded(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => onSelect(i),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    decoration: BoxDecoration(
+                      color: i == index ? HallPalette.wine : Colors.transparent,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          icons[i],
+                          size: 20,
+                          color: i == index ? Colors.white : HallPalette.key,
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          labels[i],
+                          style: TextStyle(
+                            fontSize: 10,
+                            letterSpacing: 0.6,
+                            fontWeight: FontWeight.w700,
+                            color: i == index ? Colors.white : HallPalette.key,
                           ),
                         ),
-                      ),
+                      ],
                     ),
-                ],
+                  ),
+                ),
               ),
-            ),
-          ),
-          SizedBox(height: bottom),
-        ],
+          ],
+        ),
       ),
     );
   }
-}
-
-class _PianoPainter extends CustomPainter {
-  const _PianoPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final keyW = size.width / 5;
-    final blackW = keyW * 0.22;
-    final blackH = size.height * 0.46;
-    canvas.drawRect(Offset.zero & size, Paint()..color = HallPalette.key);
-    final black = Paint()..color = HallPalette.stage;
-    canvas.drawRect(Rect.fromLTWH(0, 0, size.width, 1.4), black);
-    canvas.drawRect(Rect.fromLTWH(0, 0, 2, size.height), black);
-    canvas.drawRect(Rect.fromLTWH(size.width - 2, 0, 2, size.height), black);
-    for (var i = 1; i < 5; i++) {
-      canvas.drawRect(Rect.fromLTWH(keyW * i - 0.7, 0, 1.4, size.height), black);
-    }
-    void blackKey(double center) {
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromLTWH(center - blackW / 2, 0, blackW, blackH),
-          const Radius.circular(1.2),
-        ),
-        black,
-      );
-    }
-
-    blackKey(keyW);
-    blackKey(keyW * 2.5);
-    blackKey(keyW * 4);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class HallClef extends StatelessWidget {
@@ -245,12 +220,39 @@ class HallClef extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      'assets/images/clef.png',
-      height: height,
-      package: 'user_screen',
+    return CustomPaint(
+      size: Size(height * 0.72, height),
+      painter: const _JarPainter(),
     );
   }
+}
+
+class _JarPainter extends CustomPainter {
+  const _JarPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final lid = RRect.fromRectAndRadius(
+      Rect.fromLTWH(size.width * 0.22, size.height * 0.08, size.width * 0.56, size.height * 0.12),
+      const Radius.circular(3),
+    );
+    final body = RRect.fromRectAndRadius(
+      Rect.fromLTWH(size.width * 0.12, size.height * 0.24, size.width * 0.76, size.height * 0.66),
+      Radius.circular(size.width * 0.16),
+    );
+    canvas.drawRRect(body, Paint()..color = HallPalette.gold);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(size.width * 0.2, size.height * 0.46, size.width * 0.6, size.height * 0.12),
+        const Radius.circular(3),
+      ),
+      Paint()..color = HallPalette.wine,
+    );
+    canvas.drawRRect(lid, Paint()..color = HallPalette.ink);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class SectionLabel extends StatelessWidget {

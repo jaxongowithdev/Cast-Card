@@ -26,7 +26,7 @@ class HallView extends ConsumerWidget {
       children: [
         Row(
           children: [
-            Expanded(child: Text('Etude Hall', style: type.display(34))),
+            Expanded(child: Text('Jar Row', style: type.display(34))),
             IconButton(
               visualDensity: VisualDensity.compact,
               onPressed: () => ref.read(hallTabProvider.notifier).state = 2,
@@ -45,13 +45,13 @@ class HallView extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 16),
-        Text('this week’s programme', style: type.italic(30)),
+        Text('this week’s meals', style: type.italic(28)),
         const SizedBox(height: 8),
         if (programme.isEmpty)
           Text(
             data.books.isEmpty
-                ? 'The hall is quiet. Add a practice book before the next lesson.'
-                : 'Nothing is set for this week.',
+                ? 'The shelf is clear. Add a cupboard before the next shop.'
+                : 'Nothing is planned for this week.',
             style: type.body(16),
           )
         else
@@ -61,12 +61,12 @@ class HallView extends ConsumerWidget {
               caption: pieceCaption(piece, data.bookById(piece.bookId)),
               onTap: () => _openPiece(context, piece),
             ),
-        const SectionLabel('THE BOOKS'),
+        const SectionLabel('THE CUPBOARDS'),
         if (data.books.isEmpty) ...[
-          Text('No books on the stand yet.', style: type.body(16)),
+          Text('No jars on the shelf yet.', style: type.body(16)),
           const SizedBox(height: 4),
           Text(
-            'Studio Czerny. Recital folder. Jazz fakebook.',
+            'Dry cupboard. Cold shelf. Spice rack.',
             style: type.body(16),
           ),
         ] else
@@ -76,13 +76,13 @@ class HallView extends ConsumerWidget {
               count: data.piecesIn(book.id).length,
               onTap: () => _openBook(context, book.id),
             ),
-        ScriptLink('+ new book', onTap: () => _newBook(context)),
-        CenterAction('file a piece →', onTap: () => _filePiece(context)),
-        const SectionLabel('A TEMPO'),
+        ScriptLink('+ new cupboard', onTap: () => _newBook(context)),
+        CenterAction('add a jar →', onTap: () => _filePiece(context)),
+        const SectionLabel('RUNNING LOW'),
         if (tempo.isEmpty)
           Text(
-            'Mark a part Torn when the seam gives out — restock before Saturday’s recital.',
-            style: type.italic(20),
+            'Mark a jar Running low when the lid is nearly empty — buy it before the Sunday shop.',
+            style: type.italic(18),
           )
         else
           for (final piece in tempo)
@@ -135,7 +135,7 @@ class _BookLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final type = HallType.of(context);
-    final pieces = count == 1 ? '1 piece' : '$count pieces';
+    final pieces = count == 1 ? '1 jar' : '$count jars';
     return InkWell(
       onTap: onTap,
       child: Padding(

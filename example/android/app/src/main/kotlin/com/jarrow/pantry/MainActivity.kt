@@ -1,4 +1,4 @@
-package com.edu.chess.paint_calculator_example
+package com.jarrow.pantry
 
 import io.flutter.embedding.android.FlutterActivity
 

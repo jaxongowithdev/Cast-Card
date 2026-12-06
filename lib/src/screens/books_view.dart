@@ -25,13 +25,13 @@ class BooksView extends ConsumerWidget {
           padding: EdgeInsets.fromLTRB(22, top + 18, 8, 0),
           child: Row(
             children: [
-              Expanded(child: Text('Books', style: type.display(34))),
+              Expanded(child: Text('Cupboards', style: type.display(34))),
               PopupMenuButton<BookKind?>(
                 icon: Icon(Icons.more_horiz, color: type.ink),
                 color: type.paper,
                 onSelected: (kind) => ref.read(bookFilterProvider.notifier).state = kind,
                 itemBuilder: (context) => [
-                  _filterItem(context, null, 'All books', filter),
+                  _filterItem(context, null, 'All cupboards', filter),
                   for (final kind in BookKind.values)
                     _filterItem(context, kind, kind.label, filter),
                 ],
@@ -43,11 +43,11 @@ class BooksView extends ConsumerWidget {
           child: books.isEmpty
               ? EmptyStand(
                   title: data == null || data.books.isEmpty
-                      ? 'No books staged'
-                      : 'Nothing in this stand',
+                      ? 'No cupboards yet'
+                      : 'Nothing on this shelf',
                   message: data == null || data.books.isEmpty
-                      ? 'Start a studio stand, a recital folder, or the jazz fakebook.'
-                      : 'The other stands may still be holding books.',
+                      ? 'Start a dry cupboard, a cold shelf, or a spice rack.'
+                      : 'The other shelves may still be holding jars.',
                 )
               : ListView(
                   padding: const EdgeInsets.fromLTRB(22, 12, 22, 24),
@@ -95,7 +95,7 @@ class _StagedBook extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final type = HallType.of(context);
-    final pieces = count == 1 ? '1 piece on the stand' : '$count pieces on the stand';
+    final pieces = count == 1 ? '1 jar on the shelf' : '$count jars on the shelf';
     return InkWell(
       onTap: onTap,
       child: Padding(

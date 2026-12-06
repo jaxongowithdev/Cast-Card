@@ -56,11 +56,11 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
     final title = _title.text.trim();
     final bookId = _bookId;
     if (title.isEmpty) {
-      setState(() => _error = 'Name the piece.');
+      setState(() => _error = 'Name the jar.');
       return;
     }
     if (bookId == null) {
-      setState(() => _error = 'Stage a book before filing a piece.');
+      setState(() => _error = 'Add a cupboard before saving a jar.');
       return;
     }
     final existing = widget.piece;
@@ -104,17 +104,17 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
                 icon: Icon(Icons.arrow_back, color: type.ink),
               ),
             ),
-            Text(editing ? 'The part' : 'File a piece', style: type.display(34)),
+            Text(editing ? 'The jar' : 'Add a jar', style: type.display(34)),
             const SectionLabel('TITLE'),
-            HallField(controller: _title, hint: 'Name the piece'),
-            const SectionLabel('COMPOSER'),
-            HallField(controller: _composer, hint: 'Composer'),
-            const SectionLabel('MOVEMENT'),
-            HallField(controller: _movement, hint: 'Opus, movement, number'),
-            const SectionLabel('WHICH BOOK'),
+            HallField(controller: _title, hint: 'Name the jar'),
+            const SectionLabel('BRAND'),
+            HallField(controller: _composer, hint: 'Brand or maker'),
+            const SectionLabel('SIZE'),
+            HallField(controller: _movement, hint: 'Size, aisle, or count'),
+            const SectionLabel('WHICH CUPBOARD'),
             if (books.isEmpty)
               ScriptLink(
-                '+ new book',
+                '+ new cupboard',
                 onTap: () async {
                   await Navigator.push(
                     context,
@@ -134,23 +134,23 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
                   trailing: book.kind.label,
                   onTap: () => setState(() => _bookId = book.id),
                 ),
-            const SectionLabel('ON THE STAND'),
+            const SectionLabel('THIS WEEK'),
             ChoiceRow(
-              label: 'This week’s programme',
+              label: 'On this week’s meals',
               selected: _programme,
               onTap: () => setState(() => _programme = !_programme),
             ),
             ChoiceRow(
-              label: 'Star',
+              label: 'Pin',
               selected: _starred,
               onTap: () => setState(() => _starred = !_starred),
             ),
             ChoiceRow(
-              label: 'Cue',
+              label: 'Shopping list',
               selected: _cue,
               onTap: () => setState(() => _cue = !_cue),
             ),
-            const SectionLabel('THE PART'),
+            const SectionLabel('HOW FULL'),
             for (final mark in PartMark.values)
               ChoiceRow(
                 label: mark.label,
@@ -160,14 +160,14 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
             Padding(
               padding: const EdgeInsets.only(top: 6, bottom: 8),
               child: Text(
-                'Mark a part Torn when the seam gives out — restock before Saturday’s recital.',
+                'Mark a jar Running low when the lid is nearly empty — buy it before the Sunday shop.',
                 style: type.italic(18),
               ),
             ),
             const SectionLabel('A NOTE'),
             HallField(
               controller: _note,
-              hint: 'A reminder for the stand',
+              hint: 'Where it sits in the cupboard',
               minLines: 2,
               maxLines: 4,
             ),
@@ -175,23 +175,23 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
               const SizedBox(height: 8),
               Text(_error!, style: type.body(14, color: type.wine)),
             ],
-            CenterAction(editing ? 'save the part →' : 'file this piece →', onTap: _save),
+            CenterAction(editing ? 'save the jar →' : 'save this jar →', onTap: _save),
             if (editing)
               Center(
                 child: TextButton(
                   onPressed: () async {
                     final ok = await confirmHall(
                       context,
-                      title: 'Take it out',
-                      message: 'This piece leaves the hall, the programme, and the cue.',
-                      confirm: 'Take it out',
+                      title: 'Remove this jar',
+                      message: 'This jar leaves the shelf, the meals, and the shopping list.',
+                      confirm: 'Remove',
                     );
                     if (!ok || !context.mounted) return;
                     ref.read(hallProvider.notifier).deletePiece(widget.piece!.id);
                     Navigator.pop(context);
                   },
                   child: Text(
-                    'take this piece out',
+                    'remove this jar',
                     style: type.body(15, color: type.muted),
                   ),
                 ),

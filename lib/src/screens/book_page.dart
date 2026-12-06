@@ -39,7 +39,7 @@ class _BookEditorState extends ConsumerState<BookEditor> {
   void _save() {
     final title = _title.text.trim();
     if (title.isEmpty) {
-      setState(() => _error = 'Name the book.');
+      setState(() => _error = 'Name the cupboard.');
       return;
     }
     final existing = widget.book;
@@ -76,19 +76,19 @@ class _BookEditorState extends ConsumerState<BookEditor> {
                 icon: Icon(Icons.arrow_back, color: type.ink),
               ),
             ),
-            Text(editing ? 'Revise the book' : 'A new book', style: type.display(34)),
+            Text(editing ? 'Revise the cupboard' : 'A new cupboard', style: type.display(34)),
             const SizedBox(height: 8),
             Text(
               editing
-                  ? 'The stand keeps its pieces.'
-                  : 'Studio stand, recital folder, or jazz fakebook.',
+                  ? 'The jars stay in this cupboard.'
+                  : 'Dry cupboard, cold shelf, or spice rack.',
               style: type.body(16, color: type.muted),
             ),
             const SectionLabel('TITLE'),
-            HallField(controller: _title, hint: 'Name the book'),
+            HallField(controller: _title, hint: 'Name the cupboard'),
             if (_error != null)
               Text(_error!, style: type.body(14, color: type.wine)),
-            const SectionLabel('THE STAND'),
+            const SectionLabel('WHERE IT SITS'),
             for (final kind in BookKind.values)
               ChoiceRow(
                 label: kind.label,
@@ -98,12 +98,12 @@ class _BookEditorState extends ConsumerState<BookEditor> {
             const SectionLabel('A NOTE'),
             HallField(
               controller: _note,
-              hint: 'Where it sits, who it is for',
+              hint: 'Which room, which shelf',
               minLines: 2,
               maxLines: 4,
             ),
             const SizedBox(height: 12),
-            CenterAction(editing ? 'save the book →' : 'stage this book →', onTap: _save),
+            CenterAction(editing ? 'save the cupboard →' : 'save this cupboard →', onTap: _save),
           ],
         ),
       ),
@@ -123,7 +123,7 @@ class BookDetail extends ConsumerWidget {
     final book = data?.bookById(bookId);
     if (data == null || book == null) {
       return StaffScaffold(
-        body: Center(child: Text('This book has left the stand.', style: type.body(16))),
+        body: Center(child: Text('This cupboard has left the shelf.', style: type.body(16))),
       );
     }
     final pieces = data.piecesIn(book.id);
@@ -146,9 +146,9 @@ class BookDetail extends ConsumerWidget {
               const SizedBox(height: 8),
               Text(book.note, style: type.italic(20, color: type.muted)),
             ],
-            const SectionLabel('THE PIECES'),
+            const SectionLabel('THE JARS'),
             if (pieces.isEmpty)
-              Text('No pieces filed in this book.', style: type.body(16))
+              Text('No jars in this cupboard.', style: type.body(16))
             else
               for (final piece in pieces)
                 PieceTile(
@@ -162,7 +162,7 @@ class BookDetail extends ConsumerWidget {
                   },
                 ),
             CenterAction(
-              'file a piece →',
+              'add a jar →',
               onTap: () {
                 Navigator.push(
                   context,
@@ -171,7 +171,7 @@ class BookDetail extends ConsumerWidget {
               },
             ),
             CenterAction(
-              'revise the book →',
+              'revise the cupboard →',
               onTap: () {
                 Navigator.push(
                   context,
@@ -184,16 +184,16 @@ class BookDetail extends ConsumerWidget {
                 onPressed: () async {
                   final ok = await confirmHall(
                     context,
-                    title: 'Take it off the stand',
-                    message: '“${book.title}” leaves, and the pieces filed in it leave too.',
-                    confirm: 'Take it off',
+                    title: 'Remove the cupboard',
+                    message: '“${book.title}” leaves, and the jars inside leave too.',
+                    confirm: 'Remove',
                   );
                   if (!ok || !context.mounted) return;
                   ref.read(hallProvider.notifier).deleteBook(book.id);
                   Navigator.pop(context);
                 },
                 child: Text(
-                  'take this book off the stand',
+                  'remove this cupboard',
                   style: type.body(15, color: type.muted),
                 ),
               ),

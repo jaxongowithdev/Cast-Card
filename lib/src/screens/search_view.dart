@@ -72,7 +72,7 @@ class _SearchViewState extends ConsumerState<SearchView> {
                       cursorColor: type.wine,
                       onChanged: (_) => setState(() {}),
                       decoration: InputDecoration(
-                        hintText: 'A piece, a book, a composer',
+                        hintText: 'A jar, a cupboard, a brand',
                         hintStyle: type.italic(20, color: type.muted),
                         border: InputBorder.none,
                       ),
@@ -87,17 +87,17 @@ class _SearchViewState extends ConsumerState<SearchView> {
                 children: [
                   if (!searching)
                     Text(
-                      'Find any piece before the concert.',
+                      'Find a jar before the shop.',
                       style: type.italic(22),
                     )
                   else if (foundBooks.isEmpty && foundPieces.isEmpty)
                     Text(
-                      'Nothing in the hall under that name.',
+                      'Nothing on the shelf under that name.',
                       style: type.italic(22),
                     )
                   else ...[
                     if (foundBooks.isNotEmpty) ...[
-                      const SectionLabel('THE BOOKS'),
+                      const SectionLabel('THE CUPBOARDS'),
                       for (final book in foundBooks)
                         ListTile(
                           contentPadding: EdgeInsets.zero,
@@ -112,7 +112,7 @@ class _SearchViewState extends ConsumerState<SearchView> {
                         ),
                     ],
                     if (foundPieces.isNotEmpty) ...[
-                      const SectionLabel('THE PIECES'),
+                      const SectionLabel('THE JARS'),
                       for (final piece in foundPieces)
                         PieceTile(
                           piece: piece,
