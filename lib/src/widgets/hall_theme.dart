@@ -4,23 +4,23 @@ import 'package:flutter/services.dart';
 import '../models/hall_data.dart';
 
 class HallPalette {
-  static const ivory = Color(0xFFF3EBDD);
-  static const ink = Color(0xFF2A2118);
-  static const muted = Color(0xFF6E6256);
-  static const line = Color(0xFFE4D8C8);
-  static const wine = Color(0xFFE85D04);
-  static const gold = Color(0xFF3D6B4F);
-  static const key = Color(0xFFF6F1E8);
-  static const stage = Color(0xFF2A2118);
-  static const cream = Color(0xFFFFFBF6);
-  static const blush = Color(0xFF8A7564);
-  static const mist = Color(0xFFB7A898);
+  static const ivory = Color(0xFFF8F1F4);
+  static const ink = Color(0xFF3A2433);
+  static const muted = Color(0xFF7A6570);
+  static const line = Color(0xFFEBDDE3);
+  static const wine = Color(0xFFC23B66);
+  static const gold = Color(0xFF8C6A4A);
+  static const key = Color(0xFFF8F1F4);
+  static const stage = Color(0xFF3A2433);
+  static const cream = Color(0xFFFFFBFB);
+  static const blush = Color(0xFFC9A8B4);
+  static const mist = Color(0xFFB08998);
 
-  static const night = Color(0xFF1C1612);
-  static const nightInk = Color(0xFFF6F1E8);
-  static const nightMuted = Color(0xFFC4B5A6);
-  static const nightLine = Color(0xFF3A3028);
-  static const nightWine = Color(0xFFFFB080);
+  static const night = Color(0xFF24161C);
+  static const nightInk = Color(0xFFF8F1F4);
+  static const nightMuted = Color(0xFFD4B8C2);
+  static const nightLine = Color(0xFF3E2A34);
+  static const nightWine = Color(0xFFF0A0B8);
 }
 
 class HallType {
@@ -97,15 +97,16 @@ class StaffPainter extends CustomPainter {
     canvas.drawRect(Offset.zero & size, Paint()..color = type.paper);
     final paint = Paint()
       ..color = type.line
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.4;
-    for (var i = 0; i < 9; i++) {
-      final y0 = 70.0 + i * 96;
-      final path = Path()
-        ..moveTo(0, y0)
-        ..quadraticBezierTo(size.width * 0.32, y0 - 26, size.width * 0.58, y0 + 8)
-        ..quadraticBezierTo(size.width * 0.82, y0 + 34, size.width, y0 + 4);
-      canvas.drawPath(path, paint);
+      ..strokeWidth = 2.2
+      ..strokeCap = StrokeCap.round;
+    var y = 22.0;
+    while (y < size.height) {
+      var x = 16.0;
+      while (x < size.width) {
+        canvas.drawLine(Offset(x, y), Offset(x + 12, y), paint);
+        x += 22;
+      }
+      y += 16;
     }
   }
 
@@ -152,13 +153,13 @@ class PianoBar extends StatelessWidget {
   final int index;
   final ValueChanged<int> onSelect;
 
-  static const labels = ['PATH', 'TRAILS', 'MARK', 'PACK', 'BASE'];
+  static const labels = ['CARD', 'WORK', 'PIN', 'ROW', 'HOOK'];
   static const icons = [
-    Icons.hiking,
-    Icons.terrain,
-    Icons.bookmark_border,
-    Icons.backpack_outlined,
-    Icons.cottage_outlined,
+    Icons.gesture,
+    Icons.layers_outlined,
+    Icons.push_pin_outlined,
+    Icons.format_list_numbered,
+    Icons.home_outlined,
   ];
 
   @override
@@ -231,20 +232,17 @@ class _JarPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final peak = Path()
-      ..moveTo(size.width * 0.06, size.height * 0.78)
-      ..lineTo(size.width * 0.40, size.height * 0.22)
-      ..lineTo(size.width * 0.58, size.height * 0.46)
-      ..lineTo(size.width * 0.82, size.height * 0.16)
-      ..lineTo(size.width * 0.94, size.height * 0.78)
-      ..close();
-    canvas.drawPath(peak, Paint()..color = HallPalette.wine);
-    final snow = Path()
-      ..moveTo(size.width * 0.30, size.height * 0.40)
-      ..lineTo(size.width * 0.40, size.height * 0.22)
-      ..lineTo(size.width * 0.48, size.height * 0.36)
-      ..close();
-    canvas.drawPath(snow, Paint()..color = HallPalette.cream);
+    final ball = Offset(size.width * 0.5, size.height * 0.55);
+    canvas.drawCircle(ball, size.width * 0.34, Paint()..color = HallPalette.wine);
+    canvas.drawCircle(ball, size.width * 0.16, Paint()..color = HallPalette.cream);
+    canvas.drawLine(
+      Offset(size.width * 0.18, size.height * 0.22),
+      Offset(size.width * 0.82, size.height * 0.78),
+      Paint()
+        ..color = HallPalette.ink
+        ..strokeWidth = size.width * 0.06
+        ..strokeCap = StrokeCap.round,
+    );
   }
 
   @override

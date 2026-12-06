@@ -21,22 +21,22 @@ class FoyerView extends ConsumerWidget {
     return ListView(
       padding: EdgeInsets.fromLTRB(22, top + 18, 22, 36),
       children: [
-        Text('Base', style: type.display(34)),
+        Text('Hook', style: type.display(34)),
         const SizedBox(height: 22),
-        Text('Cinder Walk', style: type.italic(34)),
+        Text('Loom Card', style: type.italic(34)),
         const SizedBox(height: 10),
         Text(
-          'A private trail notebook. Nothing leaves this phone.',
+          'A private knitting list. Nothing leaves this phone.',
           style: type.body(16),
         ),
         const SectionLabel('LIGHT'),
         ChoiceRow(
-          label: 'Day sand',
+          label: 'Day wool',
           selected: light == 'ivory',
           onTap: () => ref.read(hallProvider.notifier).setLight('ivory'),
         ),
         ChoiceRow(
-          label: 'After dusk',
+          label: 'Lamp light',
           selected: light == 'concert',
           onTap: () => ref.read(hallProvider.notifier).setLight('concert'),
         ),
@@ -45,19 +45,19 @@ class FoyerView extends ConsumerWidget {
           selected: light == 'phone',
           onTap: () => ref.read(hallProvider.notifier).setLight('phone'),
         ),
-        const SectionLabel('WALKS'),
+        const SectionLabel('CARDS'),
         _CatalogRow(
-          label: 'Export walks',
+          label: 'Export cards',
           trailing: 'JSON >',
           onTap: () => _export(context, ref),
         ),
         _CatalogRow(
-          label: 'Restore walks',
+          label: 'Restore cards',
           trailing: '< FILE',
           onTap: () => _restore(context, ref),
         ),
         const SectionLabel('ABOUT'),
-        Text('Version 1.0.0  ·  Offline trail notebook', style: type.body(16)),
+        Text('Version 1.0.0  ·  Offline knitting list', style: type.body(16)),
         const SizedBox(height: 6),
         Text('No account. No tracking. Local only.', style: type.body(16)),
       ],
@@ -70,7 +70,7 @@ class FoyerView extends ConsumerWidget {
       await shareHallJson(json);
     } catch (_) {
       if (!context.mounted) return;
-      _note(context, 'Could not export the walks.');
+      _note(context, 'Could not export the cards.');
     }
   }
 
@@ -85,19 +85,19 @@ class FoyerView extends ConsumerWidget {
       if (bytes == null || !context.mounted) return;
       final ok = await confirmHall(
         context,
-        title: 'Restore walks',
-        message: 'This replaces every trail and loop on this phone.',
+        title: 'Restore cards',
+        message: 'This replaces every work and project on this phone.',
         confirm: 'Restore',
       );
       if (!ok || !context.mounted) return;
       ref.read(hallProvider.notifier).restoreCatalog(utf8.decode(bytes));
-      _note(context, 'The walks are restored.');
+      _note(context, 'The cards are restored.');
     } on FormatException {
       if (!context.mounted) return;
-      _note(context, 'That file is not a Cinder Walk notebook.');
+      _note(context, 'That file is not a Loom Card basket.');
     } catch (_) {
       if (!context.mounted) return;
-      _note(context, 'Could not restore the walks.');
+      _note(context, 'Could not restore the cards.');
     }
   }
 

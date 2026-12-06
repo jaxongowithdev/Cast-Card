@@ -12,48 +12,48 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: UserScreen()));
     await tester.pumpAndSettle();
 
-    expect(find.text('Cinder Walk'), findsOneWidget);
-    expect(find.text('Start walking'), findsOneWidget);
+    expect(find.text('Loom Card'), findsOneWidget);
+    expect(find.text('Cast on'), findsOneWidget);
     expect(find.text('SKIP'), findsOneWidget);
 
-    await tester.tap(find.text('Start walking'));
+    await tester.tap(find.text('Cast on'));
     await tester.pumpAndSettle();
 
-    expect(find.text('today’s loops'), findsOneWidget);
-    expect(find.text('THE TRAILS'), findsOneWidget);
-    expect(find.text('No loops on the map yet.'), findsOneWidget);
-    expect(find.text('log a loop >'), findsOneWidget);
-    expect(find.text('ON THE PATH'), findsOneWidget);
-    expect(find.textContaining('before dusk'), findsOneWidget);
+    expect(find.text('this week’s knits'), findsOneWidget);
+    expect(find.text('THE WORKS'), findsOneWidget);
+    expect(find.text('No projects on the needles yet.'), findsOneWidget);
+    expect(find.text('cast on >'), findsOneWidget);
+    expect(find.text('ON THE NEEDLES'), findsOneWidget);
+    expect(find.textContaining('weekend'), findsOneWidget);
 
-    await tester.tap(find.text('TRAILS'));
+    await tester.tap(find.text('WORK'));
     await tester.pumpAndSettle();
-    expect(find.text('No trails yet'), findsOneWidget);
+    expect(find.text('No works yet'), findsOneWidget);
     expect(
-      find.text('Start a river path, a ridge loop, or the town streets.'),
+      find.text('Start a scarf, a pair of socks, or a sweater.'),
       findsOneWidget,
     );
 
-    await tester.tap(find.text('MARK'));
+    await tester.tap(find.text('PIN'));
     await tester.pumpAndSettle();
-    expect(find.text('Nothing marked'), findsOneWidget);
+    expect(find.text('Nothing pinned'), findsOneWidget);
 
-    await tester.tap(find.text('PACK'));
+    await tester.tap(find.text('ROW'));
     await tester.pumpAndSettle();
-    expect(find.text('The pack is empty'), findsOneWidget);
+    expect(find.text('The row is clear'), findsOneWidget);
 
-    await tester.tap(find.text('BASE'));
+    await tester.tap(find.text('HOOK'));
     await tester.pumpAndSettle();
-    expect(find.text('Day sand'), findsOneWidget);
-    expect(find.text('After dusk'), findsOneWidget);
+    expect(find.text('Day wool'), findsOneWidget);
+    expect(find.text('Lamp light'), findsOneWidget);
     expect(find.text('Match the phone'), findsOneWidget);
-    expect(find.text('Export walks'), findsOneWidget);
-    expect(find.text('Restore walks'), findsOneWidget);
+    expect(find.text('Export cards'), findsOneWidget);
+    expect(find.text('Restore cards'), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.text('Version 1.0.0  ·  Offline trail notebook'),
+      find.text('Version 1.0.0  ·  Offline knitting list'),
       120,
     );
-    expect(find.text('Version 1.0.0  ·  Offline trail notebook'), findsOneWidget);
+    expect(find.text('Version 1.0.0  ·  Offline knitting list'), findsOneWidget);
     expect(find.text('No account. No tracking. Local only.'), findsOneWidget);
   });
 
@@ -68,21 +68,21 @@ void main() {
     await tester.tap(find.text('SKIP'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('+ new trail'));
+    await tester.tap(find.text('+ new work'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'North lot');
-    await tester.tap(find.text('save this trail >'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('North lot'), findsWidgets);
-
-    await tester.tap(find.text('log a loop >'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'Creek mile');
-    await tester.tap(find.text('save this loop >'));
+    await tester.enterText(find.byType(TextField).first, 'Grey wool');
+    await tester.tap(find.text('save this work >'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Creek mile'), findsOneWidget);
-    expect(find.text('No loops on the map yet.'), findsNothing);
+    expect(find.text('Grey wool'), findsWidgets);
+
+    await tester.tap(find.text('cast on >'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'Rib row');
+    await tester.tap(find.text('save this project >'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Rib row'), findsOneWidget);
+    expect(find.text('No projects on the needles yet.'), findsNothing);
   });
 }

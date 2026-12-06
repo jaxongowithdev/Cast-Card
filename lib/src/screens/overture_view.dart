@@ -19,7 +19,7 @@ class OvertureView extends ConsumerWidget {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(28, 8, 28, 24),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Align(
                   alignment: Alignment.centerRight,
@@ -32,12 +32,13 @@ class OvertureView extends ConsumerWidget {
                   ),
                 ),
                 const Spacer(flex: 3),
-                const HallClef(height: 96),
+                const HallClef(height: 110),
                 const SizedBox(height: 22),
-                Text('Cinder Walk', style: type.display(46)),
+                Text('Loom Card', style: type.display(48), textAlign: TextAlign.center),
                 const SizedBox(height: 12),
                 Text(
-                  'A trail notebook for the week. One path per outing. Know which loop is steep before dusk.',
+                  'A knitting list for the week. One work per basket. Know which row is still on the needles before the evening.',
+                  textAlign: TextAlign.center,
                   style: type.body(17, color: type.muted),
                 ),
                 const Spacer(flex: 4),
@@ -52,7 +53,7 @@ class OvertureView extends ConsumerWidget {
                     ),
                     onPressed: () => ref.read(hallProvider.notifier).finishOverture(),
                     child: const Text(
-                      'Start walking',
+                      'Cast on',
                       style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                     ),
                   ),

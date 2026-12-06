@@ -1,4 +1,4 @@
-package com.cinderwalk.trail
+package com.loomcard.stitch
 
 import io.flutter.embedding.android.FlutterActivity
 
