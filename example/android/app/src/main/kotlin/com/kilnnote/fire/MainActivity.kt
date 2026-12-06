@@ -1,4 +1,4 @@
-package com.loomcard.stitch
+package com.kilnnote.fire
 
 import io.flutter.embedding.android.FlutterActivity
 

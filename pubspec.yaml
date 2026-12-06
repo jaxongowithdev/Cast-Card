@@ -1,5 +1,5 @@
 name: user_screen
-description: "Loom Card — a private knitting list for works and rows."
+description: "Kiln Note — a private firing log for pots and shelves."
 version: 1.0.0+1
 
 environment:

@@ -67,7 +67,7 @@ void main() {
       await frame();
     }
 
-    await tester.tap(find.text('Cast on'));
+    await tester.tap(find.text('Light the kiln'));
     await tester.pumpAndSettle();
 
     final notes = ProviderScope.containerOf(
@@ -75,22 +75,22 @@ void main() {
     ).read(hallProvider.notifier);
     notes.addBook(const PracticeBook(
       id: '1',
-      title: 'Winter scarf',
+      title: 'Mug shelf',
       kind: BookKind.studio,
-      note: 'Grey wool',
+      note: 'Stoneware',
     ));
     notes.addBook(const PracticeBook(
       id: '2',
-      title: 'Cabin socks',
+      title: 'Bowl board',
       kind: BookKind.recital,
-      note: 'Weekend',
+      note: 'Saturday',
     ));
     notes.addPiece(const ScorePiece(
       id: 'a',
       bookId: '1',
-      title: 'Rib row',
-      composer: 'Woolly',
-      movement: '4 mm',
+      title: 'Breakfast mug',
+      composer: 'Speckled',
+      movement: '12 cm',
       onProgramme: true,
       starred: true,
       inCue: true,
@@ -98,9 +98,9 @@ void main() {
     notes.addPiece(const ScorePiece(
       id: 'b',
       bookId: '1',
-      title: 'Heel flap',
-      composer: 'Grey hank',
-      movement: '3.5 mm',
+      title: 'Ramen bowl',
+      composer: 'Ash glaze',
+      movement: '18 cm',
       onProgramme: true,
       inCue: true,
       mark: PartMark.torn,
@@ -108,9 +108,9 @@ void main() {
     notes.addPiece(const ScorePiece(
       id: 'c',
       bookId: '2',
-      title: 'Collar',
-      composer: 'Navy hank',
-      movement: 'row 12',
+      title: 'Stem vase',
+      composer: 'Celadon',
+      movement: '22 cm',
       starred: true,
       mark: PartMark.restock,
     ));
@@ -119,17 +119,17 @@ void main() {
     for (var i = 0; i < 8; i++) {
       await frame();
     }
-    await tester.tap(find.text('WORK'));
+    await tester.tap(find.text('SHELF'));
     await tester.pumpAndSettle();
     for (var i = 0; i < 6; i++) {
       await frame();
     }
-    await tester.tap(find.text('ROW'));
+    await tester.tap(find.text('FIRE'));
     await tester.pumpAndSettle();
     for (var i = 0; i < 6; i++) {
       await frame();
     }
-    await tester.tap(find.text('HOOK'));
+    await tester.tap(find.text('DOOR'));
     await tester.pumpAndSettle();
     for (var i = 0; i < 8; i++) {
       await frame();

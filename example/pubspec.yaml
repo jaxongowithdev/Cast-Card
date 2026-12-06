@@ -1,5 +1,5 @@
 name: DoseTrack_example
-description: "Loom Card — a private offline knitting list."
+description: "Kiln Note — a private offline firing log."
 publish_to: 'none'
 version: 1.0.0+1
 environment:

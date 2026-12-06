@@ -12,48 +12,48 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: UserScreen()));
     await tester.pumpAndSettle();
 
-    expect(find.text('Loom Card'), findsOneWidget);
-    expect(find.text('Cast on'), findsOneWidget);
+    expect(find.text('Kiln Note'), findsOneWidget);
+    expect(find.text('Light the kiln'), findsOneWidget);
     expect(find.text('SKIP'), findsOneWidget);
 
-    await tester.tap(find.text('Cast on'));
+    await tester.tap(find.text('Light the kiln'));
     await tester.pumpAndSettle();
 
-    expect(find.text('this week’s knits'), findsOneWidget);
-    expect(find.text('THE WORKS'), findsOneWidget);
-    expect(find.text('No projects on the needles yet.'), findsOneWidget);
-    expect(find.text('cast on >'), findsOneWidget);
-    expect(find.text('ON THE NEEDLES'), findsOneWidget);
-    expect(find.textContaining('weekend'), findsOneWidget);
+    expect(find.text('this week’s firing'), findsOneWidget);
+    expect(find.text('THE SHELVES'), findsOneWidget);
+    expect(find.text('No pots on the shelf yet.'), findsOneWidget);
+    expect(find.text('throw a pot >'), findsOneWidget);
+    expect(find.text('IN THE KILN'), findsOneWidget);
+    expect(find.textContaining('Saturday'), findsOneWidget);
 
-    await tester.tap(find.text('WORK'));
+    await tester.tap(find.text('SHELF'));
     await tester.pumpAndSettle();
-    expect(find.text('No works yet'), findsOneWidget);
+    expect(find.text('No shelves yet'), findsOneWidget);
     expect(
-      find.text('Start a scarf, a pair of socks, or a sweater.'),
+      find.text('Start a mug shelf, a bowl shelf, or a vase shelf.'),
       findsOneWidget,
     );
 
     await tester.tap(find.text('PIN'));
     await tester.pumpAndSettle();
-    expect(find.text('Nothing pinned'), findsOneWidget);
+    expect(find.text('Nothing starred'), findsOneWidget);
 
-    await tester.tap(find.text('ROW'));
+    await tester.tap(find.text('FIRE'));
     await tester.pumpAndSettle();
-    expect(find.text('The row is clear'), findsOneWidget);
+    expect(find.text('The queue is clear'), findsOneWidget);
 
-    await tester.tap(find.text('HOOK'));
+    await tester.tap(find.text('DOOR'));
     await tester.pumpAndSettle();
-    expect(find.text('Day wool'), findsOneWidget);
-    expect(find.text('Lamp light'), findsOneWidget);
+    expect(find.text('Day clay'), findsOneWidget);
+    expect(find.text('Night kiln'), findsOneWidget);
     expect(find.text('Match the phone'), findsOneWidget);
-    expect(find.text('Export cards'), findsOneWidget);
-    expect(find.text('Restore cards'), findsOneWidget);
+    expect(find.text('Export kiln'), findsOneWidget);
+    expect(find.text('Restore kiln'), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.text('Version 1.0.0  ·  Offline knitting list'),
+      find.text('Version 1.0.0  ·  Offline kiln log'),
       120,
     );
-    expect(find.text('Version 1.0.0  ·  Offline knitting list'), findsOneWidget);
+    expect(find.text('Version 1.0.0  ·  Offline kiln log'), findsOneWidget);
     expect(find.text('No account. No tracking. Local only.'), findsOneWidget);
   });
 
@@ -68,21 +68,21 @@ void main() {
     await tester.tap(find.text('SKIP'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('+ new work'));
+    await tester.tap(find.text('+ new shelf'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'Grey wool');
-    await tester.tap(find.text('save this work >'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Grey wool'), findsWidgets);
-
-    await tester.tap(find.text('cast on >'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'Rib row');
-    await tester.tap(find.text('save this project >'));
+    await tester.enterText(find.byType(TextField).first, 'Stoneware');
+    await tester.tap(find.text('save this shelf >'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Rib row'), findsOneWidget);
-    expect(find.text('No projects on the needles yet.'), findsNothing);
+    expect(find.text('Stoneware'), findsWidgets);
+
+    await tester.tap(find.text('throw a pot >'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'Breakfast mug');
+    await tester.tap(find.text('save this pot >'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Breakfast mug'), findsOneWidget);
+    expect(find.text('No pots on the shelf yet.'), findsNothing);
   });
 }

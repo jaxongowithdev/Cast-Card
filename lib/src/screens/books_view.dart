@@ -25,13 +25,13 @@ class BooksView extends ConsumerWidget {
           padding: EdgeInsets.fromLTRB(22, top + 18, 8, 0),
           child: Row(
             children: [
-              Expanded(child: Text('Works', style: type.display(34))),
+              Expanded(child: Text('Shelves', style: type.display(34))),
               PopupMenuButton<BookKind?>(
                 icon: Icon(Icons.more_horiz, color: type.ink),
                 color: type.paper,
                 onSelected: (kind) => ref.read(bookFilterProvider.notifier).state = kind,
                 itemBuilder: (context) => [
-                  _filterItem(context, null, 'All works', filter),
+                  _filterItem(context, null, 'All shelves', filter),
                   for (final kind in BookKind.values)
                     _filterItem(context, kind, kind.label, filter),
                 ],
@@ -43,11 +43,11 @@ class BooksView extends ConsumerWidget {
           child: books.isEmpty
               ? EmptyStand(
                   title: data == null || data.books.isEmpty
-                      ? 'No works yet'
-                      : 'Nothing in this work',
+                      ? 'No shelves yet'
+                      : 'Nothing on this shelf',
                   message: data == null || data.books.isEmpty
-                      ? 'Start a scarf, a pair of socks, or a sweater.'
-                      : 'The other works may still be holding projects.',
+                      ? 'Start a mug shelf, a bowl shelf, or a vase shelf.'
+                      : 'The other shelves may still be holding pots.',
                 )
               : ListView(
                   padding: const EdgeInsets.fromLTRB(22, 12, 22, 24),
@@ -95,7 +95,7 @@ class _StagedBook extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final type = HallType.of(context);
-    final pieces = count == 1 ? '1 project in the work' : '$count projects in the work';
+    final pieces = count == 1 ? '1 pot on the shelf' : '$count pots on the shelf';
     return InkWell(
       onTap: onTap,
       child: Padding(
